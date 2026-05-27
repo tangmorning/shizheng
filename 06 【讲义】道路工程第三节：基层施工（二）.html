@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年一建市政精讲 - 土工合成材料的应用</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .layer-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .structure-layer {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .structure-layer:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+        
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(10px);
+            background-color: rgba(102, 126, 234, 0.1);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left: 4px solid #667eea;
+        }
+        
+        .mnemonic-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: rgba(102, 126, 234, 0.05);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .img-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .img-modal.active { display: flex; }
+        .img-modal img {
+            max-width: 95vw;
+            max-height: 95vh;
+            object-fit: contain;
+            cursor: default;
+        }
+        .img-modal-close {
+            position: absolute;
+            top: 16px; right: 24px;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 图片放大查看模态框 -->
+    <div id="imgModal" class="img-modal" onclick="closeImgModal(event)">
+        <span class="img-modal-close">&times;</span>
+        <img id="imgModalImg" src="" alt="" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- 顶部导航 -->
+    <nav class="sticky-nav border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="construction" class="w-8 h-8 text-indigo-600"></i>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">2026一建市政精讲</h1>
+                        <p class="text-xs text-gray-500">道路工程 · 第三节 基层施工（二）</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                    <a href="#overview" class="hover:text-indigo-600 transition">课程概览</a>
+                    <a href="#functions" class="hover:text-indigo-600 transition">功能分类</a>
+                    <a href="#applications" class="hover:text-indigo-600 transition">工程应用</a>
+                    <a href="#quality" class="hover:text-indigo-600 transition">质量检验</a>
+                    <a href="#quiz" class="hover:text-indigo-600 transition">例题精选</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">第6课</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- 课程概览卡片 -->
+        <section id="overview" class="fade-in">
+            <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900">本节内容提示</h2>
+                        <div class="flex space-x-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">5大核心功能</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">4类工程应用</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-5 gap-4">
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('functions')">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="layers" class="w-5 h-5 text-indigo-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">功能与分类</h3>
+                            <p class="text-sm text-gray-600">加筋·防护·过滤·排水·隔离</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('applications')">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="mountain" class="w-5 h-5 text-red-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">路堤加筋</h3>
+                            <p class="text-sm text-gray-600">提高稳定性·连接强度要求</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('applications')">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="arrow-left-right" class="w-5 h-5 text-orange-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">台背填土加筋</h3>
+                            <p class="text-sm text-gray-600">减少不均匀沉降·施工流程</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('applications')">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="scan-line" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">裂缝防治</h3>
+                            <p class="text-sm text-gray-600">延缓反射裂缝·白改黑工艺</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('quality')">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="clipboard-check" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">质量检验</h3>
+                            <p class="text-sm text-gray-600">施工质量资料·旁站监理</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能与分类 -->
+        <section id="functions" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">一、土工合成材料的功能与分类</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+                <div class="mb-6">
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        土工合成材料是以人工合成的聚合物为原料制成的各类型产品，是城镇道路岩土工程中应用的一种<span class="font-bold text-indigo-700">新型工程材料</span>的总称。
+                    </p>
+                </div>
+
+                <!-- 分类与功能切换 -->
+                <div class="flex flex-wrap gap-2 mb-6" id="classificationTabs">
+                    <button onclick="switchTab('functions')" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="functions">五大功能</button>
+                    <button onclick="switchTab('types')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition" data-tab="types">材料分类</button>
+                    <button onclick="switchTab('comparison')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition" data-tab="comparison">应用对比</button>
+                </div>
+
+                <!-- 五大功能 -->
+                <div id="functions" class="tab-content">
+                    <div class="mnemonic-box rounded-xl p-4 mb-6">
+                        <div class="flex items-center mb-2">
+                            <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600 mr-2"></i>
+                            <span class="font-bold text-amber-800">马进口诀：甲方派哥过（一建）</span>
+                        </div>
+                        <p class="text-sm text-gray-700">加（加筋）·防（防护）·隔（隔离）·排（排水）·过（过滤）</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-5 gap-4">
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-4 border border-red-200 text-center structure-layer cursor-pointer" onclick="toggleDetail('reinforce')">
+                            <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3 text-white font-bold text-xl">加</div>
+                            <h4 class="font-bold text-gray-900 mb-1">加筋</h4>
+                            <p class="text-xs text-gray-600">提高结构稳定性</p>
+                            <div class="mt-2 text-xs text-red-700 hidden text-left" id="reinforce-detail">
+                                <p>• 路堤加筋</p>
+                                <p>• 台背路基填土加筋</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-4 border border-orange-200 text-center structure-layer cursor-pointer" onclick="toggleDetail('protection')">
+                            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-3 text-white font-bold text-xl">防</div>
+                            <h4 class="font-bold text-gray-900 mb-1">防护</h4>
+                            <p class="text-xs text-gray-600">坡面与冲刷防护</p>
+                            <div class="mt-2 text-xs text-orange-700 hidden text-left" id="protection-detail">
+                                <p>• 坡面防护：土工网/格栅</p>
+                                <p>• 冲刷防护：软体沉排/模袋</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 border border-blue-200 text-center structure-layer cursor-pointer" onclick="toggleDetail('isolation')">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 text-white font-bold text-xl">隔</div>
+                            <h4 class="font-bold text-gray-900 mb-1">隔离</h4>
+                            <p class="text-xs text-gray-600">防止反射裂缝</p>
+                            <div class="mt-2 text-xs text-blue-700 hidden text-left" id="isolation-detail">
+                                <p>• 旧路面裂缝防治</p>
+                                <p>• 半刚性基层与面层隔离</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border border-green-200 text-center structure-layer cursor-pointer" onclick="toggleDetail('drainage')">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3 text-white font-bold text-xl">排</div>
+                            <h4 class="font-bold text-gray-900 mb-1">排水</h4>
+                            <p class="text-xs text-gray-600">暗沟渗沟排水垫层</p>
+                            <div class="mt-2 text-xs text-green-700 hidden text-left" id="drainage-detail">
+                                <p>• 暗沟、渗沟、坡面防护</p>
+                                <p>• 支挡结构壁墙后排水</p>
+                                <p>• 软基路堤表面排水垫层</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4 border border-purple-200 text-center structure-layer cursor-pointer" onclick="toggleDetail('filter')">
+                            <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-3 text-white font-bold text-xl">过</div>
+                            <h4 class="font-bold text-gray-900 mb-1">过滤</h4>
+                            <p class="text-xs text-gray-600">反滤与渗水</p>
+                            <div class="mt-2 text-xs text-purple-700 hidden text-left" id="filter-detail">
+                                <p>• 处治翻浆冒泥</p>
+                                <p>• 季节性冻土导流沟</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 材料分类 -->
+                <div id="types" class="tab-content hidden">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                            <h4 class="font-bold text-gray-900 mb-3 flex items-center">
+                                <i data-lucide="grid-3x3" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                                材料分类
+                            </h4>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-center p-2 bg-gray-50 rounded-lg">
+                                    <span class="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
+                                    土工织物
+                                </li>
+                                <li class="flex items-center p-2 bg-gray-50 rounded-lg">
+                                    <span class="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
+                                    土工膜
+                                </li>
+                                <li class="flex items-center p-2 bg-gray-50 rounded-lg">
+                                    <span class="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
+                                    土工复合材料
+                                </li>
+                                <li class="flex items-center p-2 bg-gray-50 rounded-lg">
+                                    <span class="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
+                                    土工特种材料
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                            <h4 class="font-bold text-gray-900 mb-3 flex items-center">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 mr-2 text-green-600"></i>
+                                性能要求
+                            </h4>
+                            <div class="mnemonic-box rounded-lg p-3 mb-3">
+                                <p class="text-xs font-bold text-amber-800 mb-1">路堤加筋口诀：顶死我啦</p>
+                                <p class="text-xs text-gray-600">顶破强度、撕破强度、握持强度、抗拉强度</p>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 mr-2 mt-0.5 text-green-500"></i>
+                                    <span>足够的<span class="font-bold">抗拉强度</span></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 mr-2 mt-0.5 text-green-500"></i>
+                                    <span>较高的<span class="font-bold">撕破强度</span></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check" class="w-4 h-4 mr-2 mt-0.5 text-green-500"></i>
+                                    <span><span class="font-bold">顶破强度</span>和<span class="font-bold">握持强度</span></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 应用对比表 -->
+                <div id="comparison" class="tab-content hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full comparison-table text-sm rounded-xl overflow-hidden">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3 text-left">应用分类</th>
+                                    <th class="px-4 py-3 text-left">选用材料</th>
+                                    <th class="px-4 py-3 text-left">目的/功能</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 font-medium text-gray-900">路堤加筋</td>
+                                    <td class="px-4 py-3">土工格栅、土工织物、土工网</td>
+                                    <td class="px-4 py-3 text-gray-700">提高路堤的稳定性</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 font-medium text-gray-900">台背路基填土加筋</td>
+                                    <td class="px-4 py-3">土工格栅、土工网</td>
+                                    <td class="px-4 py-3 text-gray-700">减少路基与构造物之间的不均匀沉降</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 font-medium text-gray-900">路面裂缝防治</td>
+                                    <td class="px-4 py-3">玻纤网、土工织物</td>
+                                    <td class="px-4 py-3 text-gray-700">①减少旧路面对沥青加铺层的反射裂缝<br>②半刚性基层对沥青面层的反射裂缝</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 font-medium text-gray-900">路基坡面防护</td>
+                                    <td class="px-4 py-3">土工网、土工格栅</td>
+                                    <td class="px-4 py-3 text-gray-700">防护易受自然因素影响而破坏的土质或岩石边坡</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 font-medium text-gray-900">冲刷防护</td>
+                                    <td class="px-4 py-3">土工织物软体沉排、土工模袋</td>
+                                    <td class="px-4 py-3 text-gray-700">防护水流对路基的冲刷与淘刷</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 font-medium text-gray-900">过滤与排水</td>
+                                    <td class="px-4 py-3">可单独使用或与其他材料配合</td>
+                                    <td class="px-4 py-3 text-gray-700">暗沟、渗沟、排水垫层、翻浆冒泥处治</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工程应用详解 -->
+        <section id="applications" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">二、工程应用与技术要点</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 1. 路堤加筋 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-red-500">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleDetail('embankment-detail')">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-red-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900">1. 路堤加筋</h3>
+                                <p class="text-sm text-gray-600">提高路堤稳定性 · 减少不均匀沉降</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                    <div id="embankment-detail" class="space-y-4">
+                        <div class="bg-red-50 rounded-lg p-4 border border-red-100">
+                            <h4 class="font-bold text-red-900 mb-2 text-sm">核心目的</h4>
+                            <p class="text-sm text-gray-800">提高路堤的稳定性。当加筋路堤的原地基承载力不足时，应先行技术处理。加筋路堤填土的压实度必须达到路基设计规范规定的压实标准。</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm flex items-center">
+                                    <i data-lucide="ruler" class="w-4 h-4 mr-2 text-indigo-600"></i>
+                                    连接与搭接要求
+                                </h4>
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-start">
+                                        <span class="text-red-500 mr-2">•</span>
+                                        <span>受力方向连接强度不得低于材料设计抗拉强度</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-red-500 mr-2">•</span>
+                                        <span>叠合长度不应小于<span class="font-bold text-red-600">300mm</span></span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-red-500 mr-2">•</span>
+                                        <span>搭接宽度不得小于<span class="font-bold text-red-600">150mm</span></span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm flex items-center">
+                                    <i data-lucide="clock" class="w-4 h-4 mr-2 text-indigo-600"></i>
+                                    施工时间控制
+                                </h4>
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-start">
+                                        <i data-lucide="alert-circle" class="w-4 h-4 mr-2 mt-0.5 text-amber-500"></i>
+                                        <span>摊铺后宜在<span class="font-bold text-amber-600">48h以内</span>填筑填料，避免长时间曝晒</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box rounded-lg p-4">
+                            <h4 class="font-bold text-gray-900 mb-2 text-sm">填筑施工要点</h4>
+                            <div class="grid md:grid-cols-2 gap-3 text-sm text-gray-700">
+                                <div class="space-y-2">
+                                    <p class="flex items-start">
+                                        <span class="bg-gray-200 text-gray-700 w-5 h-5 rounded-full flex items-center justify-center text-xs mr-2 flex-shrink-0">1</span>
+                                        <span>填料<strong>不应直接卸</strong>在土工合成材料上面，必须卸在已摊铺完毕的土面上</span>
+                                    </p>
+                                    <p class="flex items-start">
+                                        <span class="bg-gray-200 text-gray-700 w-5 h-5 rounded-full flex items-center justify-center text-xs mr-2 flex-shrink-0">2</span>
+                                        <span>卸土高度不宜大于<span class="font-bold">1m</span>，以防局部承载力不足</span>
+                                    </p>
+                                </div>
+                                <div class="space-y-2">
+                                    <p class="flex items-start">
+                                        <span class="bg-gray-200 text-gray-700 w-5 h-5 rounded-full flex items-center justify-center text-xs mr-2 flex-shrink-0">3</span>
+                                        <span>卸土后立即摊铺，以免出现局部下陷</span>
+                                    </p>
+                                    <p class="flex items-start">
+                                        <span class="bg-gray-200 text-gray-700 w-5 h-5 rounded-full flex items-center justify-center text-xs mr-2 flex-shrink-0">4</span>
+                                        <span>第一层填料宜采用<span class="font-bold text-indigo-600">轻型压路机</span>压实，厚度超过<span class="font-bold">600mm</span>后才允许用重型压路机</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-indigo-100">
+                                <p class="text-xs text-gray-600"><span class="font-bold">注意：</span>边坡防护与路堤的填筑应同时进行。铺设表面应平整，严禁有碎、块石等坚硬凸出物。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 台背路基填土加筋 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-orange-500">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleDetail('abutment-detail')">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="arrow-left-right" class="w-5 h-5 text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900">2. 台背路基填土加筋</h3>
+                                <p class="text-sm text-gray-600">减少桥台与路基不均匀沉降 · "桥头跳车"防治</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                    <div id="abutment-detail" class="space-y-4 hidden">
+                        <div class="bg-orange-50 rounded-lg p-4 border border-orange-100">
+                            <p class="text-sm text-gray-800"><span class="font-bold text-orange-800">目的：</span>减少路基与构造物之间的不均匀沉降。加筋台背适宜的高度为<span class="font-bold">5.0~10.0m</span>。</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">材料选择</h4>
+                                <p class="text-sm text-gray-700 mb-2">宜选用<span class="font-bold text-indigo-600">土工网</span>或<span class="font-bold text-indigo-600">土工格栅</span></p>
+                                <div class="text-xs text-gray-600 space-y-1 bg-gray-50 p-2 rounded">
+                                    <p>20°C抗拉强度：纵向&gt;6 KN/m²，横向&gt;5 KN/m²</p>
+                                    <p>拉伸模量：&gt;100 KN/m</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">填料要求</h4>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li class="flex items-start">
+                                        <i data-lucide="check" class="w-4 h-4 mr-1 mt-0.5 text-green-500"></i>
+                                        <span>良好的水稳定性与压实性能</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i data-lucide="check" class="w-4 h-4 mr-1 mt-0.5 text-green-500"></i>
+                                        <span>以<span class="font-bold">碎石土、砾石土</span>为宜</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i data-lucide="check" class="w-4 h-4 mr-1 mt-0.5 text-green-500"></i>
+                                        <span>与材料间应有足够摩阻力</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-2 text-sm">铺设要点</h4>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li class="flex items-start">
+                                        <span class="text-orange-500 mr-1">•</span>
+                                        <span>路基顶面以下<span class="font-bold">5.0m</span>内，间距宜不大于<span class="font-bold">1.0m</span></span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-orange-500 mr-1">•</span>
+                                        <span>纵向铺设长度宜<span class="font-bold">上长下短</span>（坡度缓于或等于1:1）</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-orange-500 mr-1">•</span>
+                                        <span>相邻搭接宽度宜不小于<span class="font-bold">200mm</span></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mnemonic-box rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-amber-800">施工工艺流程</span>
+                                <span class="text-xs bg-amber-200 text-amber-800 px-2 py-1 rounded">口诀：表弟毛毯压一下</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 text-sm text-gray-700">
+                                <span class="bg-white px-3 py-1 rounded border border-amber-200">清地表</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-gray-400"></i>
+                                <span class="bg-white px-3 py-1 rounded border border-amber-200">地基压实</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-gray-400"></i>
+                                <span class="bg-white px-3 py-1 rounded border border-amber-200 font-bold text-indigo-700">锚固、摊铺、张紧、定位</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-gray-400"></i>
+                                <span class="bg-white px-3 py-1 rounded border border-amber-200">分层摊铺压实至下一层标高</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                            <h4 class="font-bold text-blue-900 mb-2 text-sm">压实与防护要求</h4>
+                            <div class="grid md:grid-cols-2 gap-3 text-sm text-gray-700">
+                                <p>• 最佳含水量时分层压实，每层厚度宜不大于<span class="font-bold">300mm</span>，边角处不大于<span class="font-bold">150mm</span></p>
+                                <p>• 避免机械、外物对土工合成材料造成推移或损伤</p>
+                                <p>• 做好台背排水，避免地表水渗入、滞留</p>
+                                <p>• 连接强度不低于合成材料强度的<span class="font-bold">60%</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 路面裂缝防治 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-blue-500">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleDetail('crack-detail')">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="scan-line" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900">3. 路面裂缝防治</h3>
+                                <p class="text-sm text-gray-600">延缓反射裂缝 · 白改黑工艺</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                    <div id="crack-detail" class="space-y-4 hidden">
+                        <div class="bg-blue-50 rounded-lg p-4 border border-blue-100">
+                            <p class="text-sm text-gray-800">采用<span class="font-bold text-blue-700">玻纤网</span>、<span class="font-bold text-blue-700">土工织物</span>铺设于旧沥青路面、旧水泥混凝土路面的沥青加铺层底部，或新建道路沥青面层底部，可减少或延缓反射裂缝。</p>
+                        </div>
+
+                        <div class="mnemonic-box rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-amber-800">材料技术要求（口诀：阎王吃拉面）</span>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                                <div class="bg-white rounded p-2 text-center border border-amber-200">
+                                    <span class="block font-bold text-gray-900">阎</span>
+                                    <span class="text-xs text-gray-600">延伸率</span>
+                                </div>
+                                <div class="bg-white rounded p-2 text-center border border-amber-200">
+                                    <span class="block font-bold text-gray-900">王</span>
+                                    <span class="text-xs text-gray-600">网孔尺寸</span>
+                                </div>
+                                <div class="bg-white rounded p-2 text-center border border-amber-200">
+                                    <span class="block font-bold text-gray-900">吃</span>
+                                    <span class="text-xs text-gray-600">抗拉强度</span>
+                                </div>
+                                <div class="bg-white rounded p-2 text-center border border-amber-200">
+                                    <span class="block font-bold text-gray-900">拉面</span>
+                                    <span class="text-xs text-gray-600">单位面积质量</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 text-sm text-gray-700 bg-white/50 p-2 rounded">
+                                <p>• 玻纤网网孔尺寸宜为其上铺筑的沥青面层材料最大粒径的<span class="font-bold text-blue-700">0.5~1.0倍</span></p>
+                                <p>• 土工织物应能耐<span class="font-bold text-blue-700">170°C</span>以上的高温</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-3 text-sm flex items-center">
+                                    <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs mr-2">旧</span>
+                                    旧沥青路面裂缝防治
+                                </h4>
+                                <ol class="space-y-2 text-sm text-gray-700 list-decimal list-inside">
+                                    <li>对旧路进行外观评定和弯沉值测定，确定处理方案</li>
+                                    <li>旧路面清洁与整平</li>
+                                    <li>土工合成材料张拉、搭接和固定</li>
+                                    <li class="font-bold text-blue-700">洒布粘层油</li>
+                                    <li>按设计或规范规定铺筑新沥青面层</li>
+                                </ol>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-3 text-sm flex items-center">
+                                    <span class="w-6 h-6 bg-gray-600 text-white rounded-full flex items-center justify-center text-xs mr-2">白</span>
+                                    旧水泥混凝土路面（白改黑）
+                                </h4>
+                                <ol class="space-y-2 text-sm text-gray-700 list-decimal list-inside">
+                                    <li>对旧水泥混凝土路面评定</li>
+                                    <li>旧路面清洁和整平</li>
+                                    <li>土工合成材料张拉、搭接和固定</li>
+                                    <li class="font-bold text-blue-700">洒布粘层油</li>
+                                    <li class="font-bold text-blue-700">铺沥青面层</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box rounded-lg p-4">
+                            <h4 class="font-bold text-gray-900 mb-2 text-sm">新建道路防裂措施</h4>
+                            <p class="text-sm text-gray-700">为防止新建道路的半刚性基层养护期的收缩开裂，应将土工合成材料置于<span class="font-bold text-indigo-700">半刚性基层与下封层之间</span>，以防止裂缝反射到沥青面层上。施工方法与旧沥青面裂缝防治相同。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 路基防护 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-green-500">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleDetail('protection-detail')">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="shield" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900">4. 路基防护</h3>
+                                <p class="text-sm text-gray-600">坡面防护 · 冲刷防护</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                    <div id="protection-detail" class="space-y-4 hidden">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-green-50 rounded-lg p-4 border border-green-200">
+                                <h4 class="font-bold text-green-900 mb-2 text-sm">坡面防护</h4>
+                                <p class="text-xs text-gray-700 mb-2">防护易受自然因素影响而破坏的土质或岩石边坡</p>
+                                <div class="space-y-2 text-sm text-gray-700">
+                                    <div class="bg-white rounded p-2">
+                                        <span class="font-bold text-gray-900">土质边坡：</span>
+                                        <span class="text-xs">坡度宜在1:1.0~1:2.0之间</span>
+                                        <p class="text-xs text-gray-500 mt-1">采用拉伸网草皮、固定草种布或网格固定撒草种</p>
+                                    </div>
+                                    <div class="bg-white rounded p-2">
+                                        <span class="font-bold text-gray-900">岩石边坡：</span>
+                                        <span class="text-xs">坡度宜缓于1:0.3</span>
+                                        <p class="text-xs text-gray-500 mt-1">采用土工网或土工格栅，以裸露式或埋藏式防护</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                                <h4 class="font-bold text-blue-900 mb-2 text-sm">冲刷防护</h4>
+                                <p class="text-xs text-gray-700 mb-2">防护水流对路基的冲刷与淘刷</p>
+                                <div class="space-y-2 text-sm text-gray-700">
+                                    <div class="bg-white rounded p-2">
+                                        <span class="font-bold text-gray-900">土工织物软体沉排：</span>
+                                        <p class="text-xs text-gray-600 mt-1">适用于水下工程及预计可能发生冲刷的路基坡面。排体材料宜采用聚丙烯编织型土工织物。</p>
+                                        <p class="text-xs text-red-600 mt-1 font-bold">需验算：排体抗浮、排体压块抗滑、排体整体抗滑</p>
+                                    </div>
+                                    <div class="bg-white rounded p-2">
+                                        <span class="font-bold text-gray-900">土工模袋：</span>
+                                        <p class="text-xs text-gray-600 mt-1">双层织物袋，充填流动性混凝土、水泥砂浆或稀释混凝土，凝固后形成高强度硬结板块。</p>
+                                        <p class="text-xs text-indigo-600 mt-1">坡度不得陡于1:1</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-2 text-sm">土工模袋铺设流程</h4>
+                            <div class="flex flex-wrap items-center gap-2 text-sm text-gray-700">
+                                <span class="bg-gray-100 px-3 py-1 rounded">卷模袋</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-gray-400"></i>
+                                <span class="bg-gray-100 px-3 py-1 rounded">设定位桩及拉紧装置</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-gray-400"></i>
+                                <span class="bg-gray-100 px-3 py-1 rounded">铺设模袋</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-gray-400"></i>
+                                <span class="bg-gray-100 px-3 py-1 rounded">拉紧上缘固定绳套（防止下滑）</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-gray-400"></i>
+                                <span class="bg-gray-100 px-3 py-1 rounded font-bold text-green-700">充灌混凝土/砂浆</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-gray-400"></i>
+                                <span class="bg-gray-100 px-3 py-1 rounded">清扫表面、滤孔、养护</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. 过滤与排水 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-purple-500">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleDetail('drainage-detail')">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="droplets" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900">5. 过滤与排水</h3>
+                                <p class="text-sm text-gray-600">暗沟渗沟 · 排水垫层 · 翻浆冒泥处治</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+
+                    <div id="drainage-detail" class="hidden">
+                        <div class="bg-purple-50 rounded-lg p-4 border border-purple-100">
+                            <p class="text-sm text-gray-800">可单独使用土工合成材料或与其他材料配合，作为<span class="font-bold text-purple-700">过滤体</span>和<span class="font-bold text-purple-700">排水体</span>用于：</p>
+                        </div>
+                        <div class="mt-4 grid md:grid-cols-2 gap-4">
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3 bg-white p-3 rounded-lg border border-gray-200">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span class="text-purple-600 font-bold text-xs">01</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-900 text-sm">暗沟与渗沟</h5>
+                                        <p class="text-xs text-gray-600">透水土工织物包裹碎石或卵石，或配合带孔排水管</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3 bg-white p-3 rounded-lg border border-gray-200">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span class="text-purple-600 font-bold text-xs">02</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-900 text-sm">坡面防护排水</h5>
+                                        <p class="text-xs text-gray-600">复合土工膜与透水土工织物结合使用</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3 bg-white p-3 rounded-lg border border-gray-200">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span class="text-purple-600 font-bold text-xs">03</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-900 text-sm">软基路堤排水垫层</h5>
+                                        <p class="text-xs text-gray-600">地基表面排水垫层，加速地基固结</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3 bg-white p-3 rounded-lg border border-gray-200">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span class="text-purple-600 font-bold text-xs">04</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-900 text-sm">特殊处治</h5>
+                                        <p class="text-xs text-gray-600">翻浆冒泥和季节性冻土的导流沟</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 施工质量检验 -->
+        <section id="quality" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">三、施工质量检验</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                            <i data-lucide="clipboard-check" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                            基本要求
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-start p-3 bg-gray-50 rounded-lg">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-green-500 flex-shrink-0"></i>
+                                <div>
+                                    <span class="font-bold">材料质量：</span>应符合设计要求或相关标准规定，外观无破损、无老化、无污染
+                                </div>
+                            </li>
+                            <li class="flex items-start p-3 bg-gray-50 rounded-lg">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-green-500 flex-shrink-0"></i>
+                                <div>
+                                    <span class="font-bold">铺设质量：</span>在平整的下承层上按设计要求铺设、张拉、固定，无皱折、紧贴下承层，锚固端符合设计要求
+                                </div>
+                            </li>
+                            <li class="flex items-start p-3 bg-gray-50 rounded-lg">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-green-500 flex-shrink-0"></i>
+                                <div>
+                                    <span class="font-bold">接缝质量：</span>连接强度应符合要求，上、下层土工合成材料搭接缝应<span class="font-bold text-red-600">交替错开</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-5 border border-indigo-200">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                            <i data-lucide="file-text" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                            施工质量资料
+                        </h3>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="bg-white rounded-lg p-3 shadow-sm">
+                                <p class="font-bold text-gray-900 mb-1">1. 质量资料内容</p>
+                                <p class="text-gray-600">材料的验收、铺筑试验段、施工过程中的质量管理和检查验收</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 shadow-sm border-l-4 border-amber-400">
+                                <p class="font-bold text-gray-900 mb-1 flex items-center">
+                                    <i data-lucide="alert-triangle" class="w-4 h-4 mr-1 text-amber-500"></i>
+                                    2. 监理要求（重要）
+                                </p>
+                                <p class="text-gray-600">由于土工合成材料大多用于<span class="font-bold text-red-600">隐蔽工程</span>，应加强<span class="font-bold text-indigo-700">旁站监理</span>和<span class="font-bold text-indigo-700">施工日志记录</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 例题精选 -->
+        <section id="quiz" class="fade-in mb-12">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">四、例题精选</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 题目1 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-indigo-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold">2021年真题</span>
+                            <span class="text-gray-500 text-sm">多选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer1')" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-1">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">土工合成材料用于路堤加筋时应考虑的指标有( )强度。</p>
+                    
+                    <div class="grid md:grid-cols-5 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">A. 抗拉</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">B. 撕破</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">C. 抗压</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">D. 顶破</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">E. 握持</span>
+                        </div>
+                    </div>
+
+                    <div id="answer1" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：A、B、D、E</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P19。土工合成材料应具有足够的<span class="font-medium text-indigo-700">抗拉强度</span>、较高的<span class="font-medium text-indigo-700">撕破强度</span>、<span class="font-medium text-indigo-700">顶破强度</span>和<span class="font-medium text-indigo-700">握持强度</span>等性能。</p>
+                                <div class="mnemonic-box rounded p-2 inline-block">
+                                    <span class="text-xs font-bold text-amber-800">口诀记忆：顶死我啦（顶破、撕破、握持、抗拉）</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目2 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-purple-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-bold">2017年真题</span>
+                            <span class="text-gray-500 text-sm">多选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer2')" class="text-purple-600 hover:text-purple-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-2">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">用于路面裂缝防治的土工合成材料应满足的技术要求有( )。</p>
+                    
+                    <div class="grid md:grid-cols-5 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">A. 抗拉强度</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">B. 最大负荷延伸率</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">C. 单位面积质量</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">D. 网孔尺寸</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">E. 搭接长度</span>
+                        </div>
+                    </div>
+
+                    <div id="answer2" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：A、B、C、D</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P19。用于裂缝防治的玻纤网和土工织物应分别满足<span class="font-medium text-purple-700">抗拉强度</span>、<span class="font-medium text-purple-700">最大负荷延伸率</span>、<span class="font-medium text-purple-700">网孔尺寸</span>、<span class="font-medium text-purple-700">单位面积质量</span>等技术要求。</p>
+                                <div class="mnemonic-box rounded p-2 inline-block">
+                                    <span class="text-xs font-bold text-amber-800">口诀记忆：阎王吃拉面（延伸率、网孔尺寸、抗拉强度、单位面积质量）</span>
+                                </div>
+                                <div class="bg-yellow-50 border border-yellow-200 rounded p-2 mt-2 text-xs text-yellow-800">
+                                    <span class="font-bold">注意：</span>搭接长度是施工控制参数，不是材料本身的技术指标。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目3 - 案例题 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-amber-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-bold">2019年案例</span>
+                            <span class="text-gray-500 text-sm">改错题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer3')" class="text-amber-600 hover:text-amber-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-3">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4 text-sm text-gray-700">
+                        <p class="mb-2"><span class="font-bold">背景：</span>某公司承建长1.2km的城镇道路大修工程，现状路面面层为沥青混凝土，主要施工内容包括：对沥青混凝土路面沉陷、碎裂部分进行处理；局部加铺网孔尺寸10mm的玻纤网以减少旧路面对新沥青面层的反射裂缝；对旧沥青混凝土路面铣刨拉毛后加铺厚40mm AC-13沥青混凝土面层。</p>
+                        <p>项目部在处理破损路面时发现挖补深度介于50-150mm之间，拟用沥青混凝土一次补平。在采购玻纤网时被告知网孔尺寸10mm的玻纤网缺货，<span class="text-red-600 font-bold">拟变更为网孔尺寸20mm的玻纤网</span>。</p>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">问题：指出项目部玻纤网更换的错误之处并改正。</p>
+
+                    <div id="answer3" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-bold text-gray-900 mb-2">参考答案：</p>
+                                <div class="space-y-2 text-sm text-gray-700">
+                                    <div class="bg-red-50 border border-red-200 rounded p-3">
+                                        <span class="font-bold text-red-700">错误之处：</span>拟变更为网孔尺寸20mm的玻纤网。
+                                    </div>
+                                    <div class="bg-green-50 border border-green-200 rounded p-3">
+                                        <span class="font-bold text-green-700">正确做法：</span>网孔尺寸宜为其上铺筑的沥青面层材料最大粒径的<span class="font-bold">0.5~1.0倍</span>。AC-13沥青混凝土面层最大粒径为13mm，因此网孔尺寸应在<span class="font-bold">6.5mm~13mm</span>之间，<span class="font-bold">20mm超过了允许范围</span>，不符合规范要求。
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 本课小结 -->
+        <section class="fade-in">
+            <div class="glass-card rounded-2xl p-8 bg-gradient-to-br from-indigo-600 to-purple-700 text-white">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <i data-lucide="star" class="w-6 h-6 mr-2 text-yellow-300"></i>
+                    本课小结（核心考点）
+                </h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-indigo-100">
+                        <thead class="text-xs text-white uppercase bg-white/20">
+                            <tr>
+                                <th class="px-4 py-3 rounded-tl-lg">应用类型</th>
+                                <th class="px-4 py-3">核心作用</th>
+                                <th class="px-4 py-3">关键施工技术</th>
+                                <th class="px-4 py-3 rounded-tr-lg">记忆口诀</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-indigo-400/30">
+                            <tr class="hover:bg-white/10">
+                                <td class="px-4 py-3 font-bold text-white">路堤加筋</td>
+                                <td class="px-4 py-3">提高路堤稳定性</td>
+                                <td class="px-4 py-3">叠合长度≥300mm；搭接宽度≥150mm；48h内填筑；第一层轻型压实（&lt;600mm）</td>
+                                <td class="px-4 py-3 text-yellow-300">顶死我啦</td>
+                            </tr>
+                            <tr class="hover:bg-white/10">
+                                <td class="px-4 py-3 font-bold text-white">台背填土加筋</td>
+                                <td class="px-4 py-3">减少与构造物不均匀沉降</td>
+                                <td class="px-4 py-3">间距≤1.0m（顶面下5m内）；上长下短；搭接≥200mm；分层压实厚度≤300mm</td>
+                                <td class="px-4 py-3 text-yellow-300">表弟毛毯压一下</td>
+                            </tr>
+                            <tr class="hover:bg-white/10">
+                                <td class="px-4 py-3 font-bold text-white">路面裂缝防治</td>
+                                <td class="px-4 py-3">延缓反射裂缝</td>
+                                <td class="px-4 py-3">网孔尺寸=沥青面层最大粒径0.5~1.0倍；耐170°C高温；洒布粘层油</td>
+                                <td class="px-4 py-3 text-yellow-300">阎王吃拉面</td>
+                            </tr>
+                            <tr class="hover:bg-white/10">
+                                <td class="px-4 py-3 font-bold text-white">功能总结</td>
+                                <td class="px-4 py-3">五大功能</td>
+                                <td class="px-4 py-3">加筋、防护、过滤、排水、隔离</td>
+                                <td class="px-4 py-3 text-yellow-300">甲方派哥过（一建）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 bg-white/10 rounded-lg p-4 border border-white/20">
+                    <h3 class="font-bold text-white mb-2 flex items-center">
+                        <i data-lucide="alert-circle" class="w-5 h-5 mr-2 text-yellow-300"></i>
+                        重要提醒
+                    </h3>
+                    <ul class="space-y-1 text-sm text-indigo-100">
+                        <li>• 土工格栅宜选择<span class="text-yellow-300">强度高、变形小、糙度大</span>的产品</li>
+                        <li>• 台背填料以<span class="text-yellow-300">碎石土、砾石土</span>为宜，应有良好的水稳定性</li>
+                        <li>• 土工合成材料多用于<span class="text-yellow-300">隐蔽工程</span>，必须加强<span class="text-yellow-300">旁站监理</span>和施工日志记录</li>
+                        <li>• 上下层土工合成材料搭接缝应<span class="text-yellow-300">交替错开</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm">2026年一级建造师市政公用工程管理与实务 · 精讲课程</p>
+            <p class="text-xs mt-2 text-gray-600">道路工程第三节：基层施工（二）· 土工合成材料的应用</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化图标
+        lucide.createIcons();
+
+        // 图片放大查看
+        function openImgModal(img) {
+            document.getElementById('imgModalImg').src = img.src;
+            document.getElementById('imgModalImg').alt = img.alt;
+            document.getElementById('imgModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeImgModal(e) {
+            if (e.target.id === 'imgModal' || e.target.classList.contains('img-modal-close')) {
+                document.getElementById('imgModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('imgModal').classList.contains('active')) {
+                document.getElementById('imgModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // 标签切换功能
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-gray-600');
+                if(btn.dataset.tab === tabName) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-gray-600');
+                }
+            });
+        }
+
+        // 显示/隐藏详细信息
+        function toggleDetail(id) {
+            const element = document.getElementById(id);
+            if(element) {
+                element.classList.toggle('hidden');
+            }
+        }
+
+        // 切换答案显示
+        function toggleAnswer(id) {
+            const answer = document.getElementById(id);
+            const btnText = document.getElementById('btn-text-' + id.slice(-1));
+            
+            if(answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                btnText.textContent = '隐藏解析';
+            } else {
+                answer.classList.add('hidden');
+                btnText.textContent = '显示解析';
+            }
+        }
+
+        // 选择题选项选择效果
+        function selectOption(element, isCorrect) {
+            const parent = element.parentElement;
+            parent.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+            });
+            
+            if(isCorrect) {
+                element.classList.add('bg-green-100', 'border-green-500');
+            } else {
+                element.classList.add('bg-red-100', 'border-red-500');
+            }
+        }
+
+        // 平滑滚动到指定章节
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 滚动动画观察器
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+    <script src="lesson-nav.js"></script>
+</body>
+</html>

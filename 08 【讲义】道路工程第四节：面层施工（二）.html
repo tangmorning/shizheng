@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年一建市政精讲 - 第8课 面层施工（二）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Noto Sans SC', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; }
+        .glass-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .tab-active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .layer-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .quiz-option { transition: all 0.2s; }
+        .quiz-option:hover { transform: translateX(10px); background-color: rgba(102,126,234,0.1); }
+        .fade-in { animation: fadeIn 0.6s ease-in; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+        .highlight-box { background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%); border-left: 4px solid #667eea; }
+        .warning-box { background: linear-gradient(135deg, rgba(239,68,68,0.1) 0%, rgba(249,115,22,0.1) 100%); border-left: 4px solid #ef4444; }
+        .sticky-nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: rgba(255,255,255,0.9); }
+        .comparison-table th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .comparison-table tr:hover { background-color: rgba(102,126,234,0.05); }
+        .process-step { transition: all 0.3s ease; }
+        .process-step:hover { transform: scale(1.05); }
+        .img-modal { display: none; position: fixed; top:0; left:0; right:0; bottom:0; z-index:9999; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; cursor: zoom-out; }
+        .img-modal.active { display: flex; }
+        .img-modal img { max-width: 95vw; max-height: 95vh; object-fit: contain; }
+        .img-modal-close { position: absolute; top: 16px; right: 24px; color: white; font-size: 32px; cursor: pointer; z-index: 10000; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div id="imgModal" class="img-modal" onclick="closeImgModal(event)">
+        <span class="img-modal-close">&times;</span>
+        <img id="imgModalImg" src="" alt="" onclick="event.stopPropagation()">
+    </div>
+
+    <nav class="sticky-nav border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="construction" class="w-8 h-8 text-indigo-600"></i>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">2026一建市政精讲</h1>
+                        <p class="text-xs text-gray-500">道路工程 · 第8课 面层施工（二）</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                    <a href="#overview" class="hover:text-indigo-600 transition">课程概览</a>
+                    <a href="#compaction" class="hover:text-indigo-600 transition">压实与接缝</a>
+                    <a href="#modified" class="hover:text-indigo-600 transition">改性沥青</a>
+                    <a href="#warm-mix" class="hover:text-indigo-600 transition">温拌沥青</a>
+                    <a href="#summary" class="hover:text-indigo-600 transition">本课小结</a>
+                    <a href="#quiz" class="hover:text-indigo-600 transition">例题精选</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">第8课</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <section id="overview" class="fade-in">
+            <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900">本节内容提示</h2>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">3大主题</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">7个必背考点</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">3道精选例题</span>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('compaction')">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mb-3"><i data-lucide="gauge" class="w-5 h-5 text-indigo-600"></i></div>
+                            <h3 class="font-bold text-gray-900 mb-1">压实成型与接缝</h3>
+                            <p class="text-sm text-gray-600">压路机选型·初复终压·热冷接缝·开放交通</p>
+                        </div>
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('modified')">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-3"><i data-lucide="shield" class="w-5 h-5 text-purple-600"></i></div>
+                            <h3 class="font-bold text-gray-900 mb-1">改性沥青混合料</h3>
+                            <p class="text-sm text-gray-600">摊铺速度·振动碾压·避免冷接缝</p>
+                        </div>
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('warm-mix')">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-3"><i data-lucide="thermometer" class="w-5 h-5 text-green-600"></i></div>
+                            <h3 class="font-bold text-gray-900 mb-1">温拌沥青混合料</h3>
+                            <p class="text-sm text-gray-600">添加剂掺量·降温施工·装料要求</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="compaction" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">一、沥青类混合料面层施工（续）</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center"><i data-lucide="workflow" class="w-5 h-5 mr-2 text-indigo-600"></i>施工阶段流程</h3>
+                <div class="flex flex-wrap items-center justify-center gap-2 bg-gray-50 rounded-xl p-4">
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border text-sm font-medium">组织准备</div><span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border text-sm font-medium">施工准备</div><span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-indigo-100 px-4 py-2 rounded-lg shadow-sm border border-indigo-300 text-sm font-medium text-indigo-800">施工阶段</div><span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border text-sm font-medium">检查验收</div>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
+                    <span class="px-3 py-1 bg-gray-100 rounded-lg">摊铺</span><span class="text-gray-400">→</span>
+                    <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-lg font-medium">接缝处理</span><span class="text-gray-400">→</span>
+                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-lg font-medium">压实成型</span><span class="text-gray-400">→</span>
+                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-lg font-medium">开放交通</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="w-1 h-6 bg-indigo-500 rounded-full"></div>
+                <h3 class="text-xl font-bold text-gray-900">（二）压实成型与接缝</h3>
+            </div>
+
+            <!-- 1. 压实成型 -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h4 class="text-lg font-bold text-gray-900 mb-4 flex items-center"><i data-lucide="settings" class="w-5 h-5 mr-2 text-indigo-600"></i>1. 压实成型</h4>
+
+                <div class="space-y-4 text-sm text-gray-700">
+                    <div class="bg-white rounded-xl p-4 border border-gray-200">
+                        <p><span class="font-bold text-indigo-700">(1) 设备与时机：</span>配备足够数量、状态完好的压路机，合理组合；根据摊铺完成后的混合料温度严格控制<span class="font-bold text-red-600">初压、复压、终压（含成型）</span>时机。压实层最大厚度不宜大于<span class="font-bold">100mm</span>。</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-gray-200">
+                        <p class="font-bold text-gray-900 mb-3">(2) 压路机碾压速度（表1.3-2，单位：km/h）</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full comparison-table text-sm border-collapse">
+                                <thead><tr>
+                                    <th class="border px-3 py-2 text-left">压路机类型</th>
+                                    <th class="border px-3 py-2">初压适宜</th><th class="border px-3 py-2">初压最大</th>
+                                    <th class="border px-3 py-2">复压适宜</th><th class="border px-3 py-2">复压最大</th>
+                                    <th class="border px-3 py-2">终压适宜</th><th class="border px-3 py-2">终压最大</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr><td class="border px-3 py-2">钢筒式压路机</td><td class="border px-3 py-2 text-center">1.5~2</td><td class="border px-3 py-2 text-center">3</td><td class="border px-3 py-2 text-center">2.5~3.5</td><td class="border px-3 py-2 text-center">5</td><td class="border px-3 py-2 text-center">2.5~3.5</td><td class="border px-3 py-2 text-center">5</td></tr>
+                                    <tr><td class="border px-3 py-2">轮胎压路机</td><td class="border px-3 py-2 text-center">—</td><td class="border px-3 py-2 text-center">—</td><td class="border px-3 py-2 text-center">3.5~4.5</td><td class="border px-3 py-2 text-center">6</td><td class="border px-3 py-2 text-center">4~6</td><td class="border px-3 py-2 text-center">8</td></tr>
+                                    <tr><td class="border px-3 py-2">振动压路机</td><td class="border px-3 py-2 text-center">1.5~2(静压)</td><td class="border px-3 py-2 text-center">5(静压)</td><td class="border px-3 py-2 text-center">1.5~2(振动)</td><td class="border px-3 py-2 text-center">—</td><td class="border px-3 py-2 text-center">2~3(静压)</td><td class="border px-3 py-2 text-center">5(静压)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="highlight-box rounded-lg p-3 mt-3 text-sm"><span class="font-bold">总结：</span>①初压、终压<span class="font-bold text-red-600">只能静压</span>；②轮胎压路机<span class="font-bold text-red-600">不能用于初压</span></div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 border border-gray-200">
+                        <p class="font-bold text-gray-900 mb-3">(3) 碾压温度（表1.3-3，单位：℃）</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full comparison-table text-sm border-collapse">
+                                <thead><tr>
+                                    <th class="border px-3 py-2 text-left">施工工序</th>
+                                    <th class="border px-3 py-2">50号</th><th class="border px-3 py-2">70号</th><th class="border px-3 py-2">90号</th><th class="border px-3 py-2">110号</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr><td class="border px-3 py-2">开始碾压混合料内部温度（正常施工）</td><td class="border px-3 py-2 text-center">135</td><td class="border px-3 py-2 text-center">130</td><td class="border px-3 py-2 text-center">125</td><td class="border px-3 py-2 text-center">120</td></tr>
+                                    <tr><td class="border px-3 py-2">开始碾压混合料内部温度（低温施工）</td><td class="border px-3 py-2 text-center">150</td><td class="border px-3 py-2 text-center">145</td><td class="border px-3 py-2 text-center">135</td><td class="border px-3 py-2 text-center">130</td></tr>
+                                    <tr><td class="border px-3 py-2">钢轮压路机碾压终了表面温度</td><td class="border px-3 py-2 text-center">80</td><td class="border px-3 py-2 text-center">70</td><td class="border px-3 py-2 text-center">65</td><td class="border px-3 py-2 text-center">60</td></tr>
+                                    <tr><td class="border px-3 py-2">轮胎压路机碾压终了表面温度</td><td class="border px-3 py-2 text-center">85</td><td class="border px-3 py-2 text-center">80</td><td class="border px-3 py-2 text-center">75</td><td class="border px-3 py-2 text-center">70</td></tr>
+                                    <tr><td class="border px-3 py-2">振动压路机碾压终了表面温度</td><td class="border px-3 py-2 text-center">75</td><td class="border px-3 py-2 text-center">70</td><td class="border px-3 py-2 text-center">60</td><td class="border px-3 py-2 text-center">55</td></tr>
+                                    <tr><td class="border px-3 py-2">开放交通路表温度（不高于）</td><td class="border px-3 py-2 text-center">50</td><td class="border px-3 py-2 text-center">50</td><td class="border px-3 py-2 text-center">50</td><td class="border px-3 py-2 text-center">45</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 rounded-xl p-4 border border-blue-200">
+                            <p class="font-bold text-blue-800 mb-2">(4) 初压</p>
+                            <p>钢轮压路机<span class="font-bold">静压1~2遍</span>；驱动轮面向摊铺机；外侧向中心碾压（超高段由低向高）。初压后检查平整度、路拱，必要时修整。</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-xl p-4 border border-purple-200">
+                            <p class="font-bold text-purple-800 mb-2">(4) 复压</p>
+                            <p>紧跟初压<span class="font-bold">连续进行</span>，碾压路段长度宜为<span class="font-bold text-red-600">60~80m</span>。</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 border border-gray-200">
+                        <p class="font-bold text-gray-900 mb-2">(5) 复压设备选择（高频考点）</p>
+                        <ul class="space-y-2 list-disc list-inside">
+                            <li><span class="font-medium">密级配沥青混凝土</span>：复压宜优先采用<span class="font-bold text-indigo-700">重型轮胎压路机</span>，总质量<span class="font-bold">≥25t</span>，相邻碾压带重叠1/3~1/2轮宽。</li>
+                            <li><span class="font-medium">粗集料为主混合料</span>：宜优先采用<span class="font-bold text-indigo-700">振动压路机</span>复压（厚度宜大于30mm），频率35~50Hz，振幅0.3~0.8mm；层厚大→高频大振幅，层厚薄→低振幅。</li>
+                            <li><span class="font-medium">三轮钢筒式压路机</span>：总质量≥12t，重叠后轮1/2轮宽，且≥200mm。</li>
+                        </ul>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-3">
+                        <div class="bg-gray-50 rounded-lg p-3 border"><p class="font-bold text-sm mb-1">(6) 终压</p><p class="text-xs">紧接复压后，双轮钢筒式或关闭振动的振动压路机，碾压至无明显轮迹。</p></div>
+                        <div class="bg-gray-50 rounded-lg p-3 border"><p class="font-bold text-sm mb-1">(7) 防粘轮</p><p class="text-xs">钢轮涂刷隔离剂或防粘结剂，<span class="font-bold text-red-600">严禁刷柴油</span>；可喷淋加少量表面活性剂的雾状水。</p></div>
+                        <div class="bg-gray-50 rounded-lg p-3 border"><p class="font-bold text-sm mb-1">(8) 禁止事项</p><p class="text-xs">未碾压成型路段上不得转向、掉头、加水或停留；当天成型路面上不得停放设备车辆，不得散落矿料、油料及杂物。</p></div>
+                    </div>
+                </div>
+
+                <div class="warning-box rounded-xl p-4 mt-4">
+                    <p class="font-bold text-gray-900 mb-2 flex items-center"><i data-lucide="alert-triangle" class="w-4 h-4 mr-2 text-red-600"></i>压路机类型完整总结（口诀：普密轮粗振、OMG捅两筒）</p>
+                    <div class="grid md:grid-cols-2 gap-2 text-sm">
+                        <p>① 所有<span class="font-bold">初压、终压只能静压</span></p>
+                        <p>② 复压-密级配普通沥青(AC)：优先<span class="font-bold">重型轮胎式</span>(≥25t)</p>
+                        <p>③ 复压-粗骨料为主(沥青稳定碎石)：优先<span class="font-bold">振动式</span>压路机</p>
+                        <p>④ 改性沥青(改性AC)和SMA：振动或钢筒式，<span class="font-bold text-red-600">不用轮胎</span></p>
+                        <p class="md:col-span-2">⑤ OGFC：宜采用<span class="font-bold">12t以上钢筒式</span>压路机碾压</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 接缝 -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h4 class="text-lg font-bold text-gray-900 mb-4 flex items-center"><i data-lucide="git-merge" class="w-5 h-5 mr-2 text-indigo-600"></i>2. 接缝处理</h4>
+                <div class="space-y-4 text-sm">
+                    <div class="highlight-box rounded-lg p-4">
+                        <p class="font-bold mb-2">(1) 基本要求</p>
+                        <p>接缝必须<span class="font-bold">紧密、平顺</span>。上、下层纵缝错开：<span class="font-bold text-red-600">150mm（热接缝）</span>或<span class="font-bold text-red-600">300~400mm（冷接缝）</span>以上。相邻两幅及上、下层横向接缝均应<span class="font-bold">错位1m以上</span>。采用3m直尺检查平整度。</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-orange-50 rounded-xl p-4 border border-orange-200">
+                            <p class="font-bold text-orange-800 mb-2">(2) 热接缝（梯队作业）</p>
+                            <ol class="space-y-1 list-decimal list-inside text-gray-700">
+                                <li>将已铺部分留<span class="font-bold">100~200mm</span>宽暂不碾压，作后续基准面</li>
+                                <li>跨缝压实</li>
+                            </ol>
+                            <p class="mt-2 text-xs text-orange-700 font-medium">冷接缝（半幅施工）：加挡板或刨毛槎→刷粘层油→新料跨缝摊铺重叠50~100mm→软化下层铲走重叠部分→跨缝压密挤紧</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-4 border border-blue-200">
+                            <p class="font-bold text-blue-800 mb-2">(3) 横向接缝</p>
+                            <p class="mb-2">高等级道路表面层宜采用<span class="font-bold">垂直平接缝</span>；以下各层及其他等级道路可用斜缝或阶梯形接缝。</p>
+                            <p class="text-xs">平接缝：机械切割或人工刨除层厚不足部分→直角连接→清除泥水→干燥后刷粘层油→铺新混合料→接槎软化后先横向碾压再纵向充分压实。</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-4 border border-dashed border-gray-300">
+                        <p class="text-xs font-bold text-center text-gray-600 mb-3">热接缝 / 冷接缝 / 平接缝示意</p>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="bg-white p-3 rounded border"><div class="h-8 bg-gray-400 rounded mb-1"></div><div class="h-4 bg-orange-300 rounded mb-1"></div><p>已压实路面 + 新铺部分(a)</p></div>
+                            <div class="bg-white p-3 rounded border"><div class="h-8 bg-gray-400 rounded mb-1"></div><div class="h-4 bg-orange-300 rounded mb-1"></div><p>跨缝碾压(b)</p></div>
+                            <div class="bg-white p-3 rounded border"><div class="flex h-12"><div class="w-1/2 bg-gray-400"></div><div class="w-1/2 bg-orange-300 border-l-2 border-dashed border-red-500"></div></div><p>机械切割平接(c)</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 开放交通 & 质量检查 -->
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <h4 class="text-lg font-bold text-gray-900 mb-3 flex items-center"><i data-lucide="traffic-cone" class="w-5 h-5 mr-2 text-green-600"></i>（三）开放交通</h4>
+                    <p class="text-sm text-gray-700">《城镇道路工程施工与质量验收规范》CJJ1-2008：热拌沥青混合料路面应待摊铺层<span class="font-bold text-green-700">自然降温至表面温度低于50℃</span>后，方可开放交通。</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <h4 class="text-lg font-bold text-gray-900 mb-3 flex items-center"><i data-lucide="clipboard-check" class="w-5 h-5 mr-2 text-indigo-600"></i>（四）质量检查与验收</h4>
+                    <ul class="text-sm space-y-2 text-gray-700">
+                        <li><span class="font-bold">压实度：</span>快速路、主干路<span class="font-bold text-red-600">≥96%</span>；次干路及以下<span class="font-bold text-red-600">≥95%</span></li>
+                        <li><span class="font-bold">厚度：</span>允许偏差<span class="font-bold">-5~+10mm</span></li>
+                        <li><span class="font-bold">弯沉值：</span>不应大于设计要求</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h4 class="text-lg font-bold text-gray-900 mb-4">施工质量控制检查节点</h4>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-yellow-50 rounded-xl p-4 border border-yellow-200 text-center">
+                        <span class="inline-block px-3 py-1 bg-yellow-400 text-yellow-900 rounded-full text-xs font-bold mb-2">摊铺时（破后检）</span>
+                        <p class="text-sm font-medium">检查铺筑层厚度、路拱、横坡</p>
+                    </div>
+                    <div class="bg-blue-50 rounded-xl p-4 border border-blue-200 text-center">
+                        <span class="inline-block px-3 py-1 bg-blue-400 text-white rounded-full text-xs font-bold mb-2">初压后（公平）</span>
+                        <p class="text-sm font-medium">检查路拱、平整度</p>
+                    </div>
+                    <div class="bg-green-50 rounded-xl p-4 border border-green-200 text-center">
+                        <span class="inline-block px-3 py-1 bg-green-500 text-white rounded-full text-xs font-bold mb-2">压实后（三检）</span>
+                        <p class="text-sm font-medium">检查厚度、压实度、平整度</p>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-3 text-center">现场还应检查混合料质量、施工温度，取样进行马歇尔试验，检测矿料级配和沥青用量。</p>
+            </div>
+        </section>
+
+        <section id="modified" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-purple-500 to-pink-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">二、改性沥青混合料面层施工</h2>
+            </div>
+            <p class="text-sm text-gray-600 mb-6">工艺流程可参照普通沥青混合料路面；运输、摊铺、压实与成型、接缝除满足普通沥青混合料要求外，还应做到：</p>
+
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-3">（一）运输</h3>
+                <p class="text-sm text-gray-700">运料车卸料必须<span class="font-bold text-red-600">倒净</span>，车厢板剩料及时清除防硬结；运输、等候过程中发现沥青结合料滴漏，应采取措施纠正。</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">（二）施工</h3>
+
+                <div class="mb-6">
+                    <h4 class="font-bold text-gray-800 mb-3">1. 摊铺（与普通沥青混合料对比记忆）</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full comparison-table text-sm border-collapse">
+                            <thead><tr>
+                                <th class="border px-4 py-2 text-left">对比项</th>
+                                <th class="border px-4 py-2">普通沥青混合料</th>
+                                <th class="border px-4 py-2">改性沥青混合料（含SMA、OGFC）</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr><td class="border px-4 py-2 font-medium">摊铺机</td><td class="border px-4 py-2">履带式或轮胎式</td><td class="border px-4 py-2 font-bold text-purple-700">履带式</td></tr>
+                                <tr><td class="border px-4 py-2 font-medium">摊铺速度</td><td class="border px-4 py-2">2~6 m/min</td><td class="border px-4 py-2 font-bold text-purple-700">1~3 m/min</td></tr>
+                                <tr><td class="border px-4 py-2 font-medium">下面层标高控制</td><td class="border px-4 py-2">钢丝绳、路缘石或平石</td><td class="border px-4 py-2">—</td></tr>
+                                <tr><td class="border px-4 py-2 font-medium">中下面层标高控制</td><td class="border px-4 py-2">—</td><td class="border px-4 py-2 font-bold text-purple-700">钢丝绳、导梁</td></tr>
+                                <tr><td class="border px-4 py-2 font-medium">上面层标高控制</td><td class="border px-4 py-2">平衡梁、导梁</td><td class="border px-4 py-2 font-bold text-purple-700">非接触式平衡梁</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="font-bold text-gray-800 mb-3">2. 压实与成型</h4>
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-white rounded-lg p-3 border"><span class="font-bold text-purple-700">(1)</span> 初压开始温度<span class="font-bold">不低于150℃</span>，碾压终了表面温度<span class="font-bold">不低于90~120℃</span>。</div>
+                        <div class="bg-white rounded-lg p-3 border"><span class="font-bold text-purple-700">(2)</span> 摊铺后应<span class="font-bold">紧跟碾压</span>，保持较短初压区段，防止温度降过低。</div>
+                        <div class="bg-white rounded-lg p-3 border"><span class="font-bold text-purple-700">(3)</span> 宜采用振动压路机或钢筒式压路机，<span class="font-bold text-red-600">不应采用轮胎压路机</span>。OGFC宜采用<span class="font-bold">12t以上钢筒式</span>压路机。</div>
+                        <div class="highlight-box rounded-lg p-3"><span class="font-bold text-purple-700">(4)</span> 振动压实遵循"<span class="font-bold text-red-600">紧跟、慢压、高频、低幅</span>"原则——紧跟摊铺机，高频率、低振幅慢速碾压，是保证平整度和密实度的关键。SMA混合料高温碾压有推壅现象时，应复查级配，且<span class="font-bold text-red-600">不得采用轮胎压路机</span>，以防混合料被搓擦挤压上浮，造成构造深度降低或泛油。</div>
+                        <div class="bg-white rounded-lg p-3 border"><span class="font-bold text-purple-700">(5)</span> 碾压改性沥青SMA混合料过程中应密切注意压实度变化，<span class="font-bold">防止过度碾压</span>。</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-3">3. 接缝</h4>
+                    <div class="space-y-3 text-sm text-gray-700">
+                        <p><span class="font-bold">(1)</span> 改性沥青混合料路面冷却后很坚硬，冷接缝处理困难，应<span class="font-bold text-red-600">尽量避免冷接缝</span>。</p>
+                        <p><span class="font-bold">(2)</span> 保证充足运料车次，使纵向接缝成为热接缝；摊铺特别宽的路面时可在边部设挡板。处理横接缝时，应在当天施工完成后、冷却之前垂直切割端部不平整及厚度不符合要求的部分（3m直尺检查），冲净干燥；第二天涂刷粘层油再铺新料。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="warm-mix" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-green-500 to-teal-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">三、温拌沥青混合料面层施工</h2>
+            </div>
+            <p class="text-sm text-gray-600 mb-6">工艺流程可参照热拌沥青混合料路面；生产运输、摊铺、压实与成型除满足热拌要求外，还应做到：</p>
+
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">（1）温拌沥青的生产和运输</h3>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-green-50 rounded-xl p-4 border border-green-200">
+                        <p class="font-bold text-green-800 mb-2">表面活性剂类温拌添加剂</p>
+                        <p>干法添加型：一般为最佳沥青用量的<span class="font-bold text-red-600">5%~6%</span></p>
+                        <p>湿法添加型：一般为最佳沥青用量的<span class="font-bold text-red-600">0.5%~0.8%</span></p>
+                    </div>
+                    <div class="bg-teal-50 rounded-xl p-4 border border-teal-200">
+                        <p class="font-bold text-teal-800 mb-2">沥青降粘类温拌添加剂</p>
+                        <p>掺量一般为最佳沥青用量的<span class="font-bold">3%~4%</span>，可根据施工温度降幅和路用性能适当调整。</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border md:col-span-2">
+                        <p class="font-bold mb-2">其他要求</p>
+                        <ul class="space-y-1 list-disc list-inside text-gray-700">
+                            <li>严格控制矿料、沥青加热温度，保持出料温度稳定均匀</li>
+                            <li>温拌沥青混合料出料温度较热拌沥青混合料<span class="font-bold text-red-600">降低20℃以上</span></li>
+                            <li>装料时通过前后移动运料车消除粗细料离析；一车料最少分<span class="font-bold">两层</span>装载，每层按<span class="font-bold">3次以上</span>装料</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">（2）温拌沥青的施工</h3>
+                <div class="space-y-3 text-sm text-gray-700 mb-4">
+                    <p>① 基准摊铺温度应满足表1.3-4要求</p>
+                    <p>② 按表1.3-5控制基准初压温度和终压温度；压路机应紧跟摊铺机初压</p>
+                    <p>③ 振动压路机在混合料温度<span class="font-bold text-red-600">低于90℃后不应开振碾压</span>，防止低温碾压造成集料破损</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full comparison-table text-sm border-collapse">
+                        <thead><tr>
+                            <th class="border px-3 py-2 text-left">施工工序</th>
+                            <th class="border px-3 py-2">普通沥青混合料</th>
+                            <th class="border px-3 py-2">改性沥青混合料</th>
+                            <th class="border px-3 py-2">橡胶沥青混合料</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr><td class="border px-3 py-2">摊铺温度(℃)</td><td class="border px-3 py-2 text-center">≥115</td><td class="border px-3 py-2 text-center">≥135</td><td class="border px-3 py-2 text-center">≥140~145</td></tr>
+                            <tr><td class="border px-3 py-2">开始碾压温度(℃)</td><td class="border px-3 py-2 text-center">≥110</td><td class="border px-3 py-2 text-center">≥130</td><td class="border px-3 py-2 text-center">≥135~140</td></tr>
+                            <tr><td class="border px-3 py-2">终压表面温度(℃)</td><td class="border px-3 py-2 text-center">≥60</td><td class="border px-3 py-2 text-center">≥70</td><td class="border px-3 py-2 text-center">≥70</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">备注：热拌改性沥青——摊铺≥160℃、开始碾压≥150℃、碾压终了≥90~120℃</p>
+            </div>
+        </section>
+
+        <section id="summary" class="fade-in">
+            <div class="glass-card rounded-2xl p-8 bg-gradient-to-br from-indigo-600 to-purple-700 text-white">
+                <h2 class="text-2xl font-bold mb-6 flex items-center"><i data-lucide="star" class="w-6 h-6 mr-2 text-yellow-300"></i>本课小结（7大核心考点）</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <h4 class="font-bold mb-2">★考点1：压实作业全部总结</h4>
+                        <p class="text-indigo-100">口诀"普密轮粗振、OMG捅两筒"——初终压静压；AC密级配→轮胎≥25t；粗骨料→振动；改性AC/SMA→振动或钢筒；OGFC→12t+钢筒。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <h4 class="font-bold mb-2">★考点2：压实作业相关要求</h4>
+                        <p class="text-indigo-100">初压钢轮静压1-2遍，驱动面向摊铺机；复压紧跟，路段60-80m；层厚大→高频大振幅；未碾压路段禁止转向掉头加水停留。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <h4 class="font-bold mb-2">★考点3：热接缝处理</h4>
+                        <p class="text-indigo-100">纵缝错开150mm；梯队作业选热接缝，留100~200mm暂不碾压作基准面，然后跨缝压实。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <h4 class="font-bold mb-2">★考点4：冷接缝处理</h4>
+                        <p class="text-indigo-100">纵缝错开300~400mm；横向接缝错位1m；纵缝5步：挡板/刨毛槎→粘层油→重叠50~100mm→铲走重叠→跨缝压密；平接缝4步：切割直角→刷粘层油→铺新料→先横后纵碾压。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <h4 class="font-bold mb-2">★考点5：开放交通与质量控制</h4>
+                        <p class="text-indigo-100">表面温度&lt;50℃开放交通；指标：压实度、弯沉值、厚度；快主≥96%，次支≥95%；破后检/公平/三检。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <h4 class="font-bold mb-2">★考点6：改性沥青施工要点</h4>
+                        <p class="text-indigo-100">履带式摊铺机；速度1~3m/min；中下面层钢丝绳+导梁，上面层非接触式平衡梁；紧跟慢压高频低幅；不用轮胎压路机。</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20 md:col-span-2">
+                        <h4 class="font-bold mb-2">★考点7：温拌沥青施工技术</h4>
+                        <p class="text-indigo-100">干法添加5%~6%，湿法0.5%~0.8%；出料温度降低20℃以上；装料分两层、每层3次以上；90℃以下振动压路机不开振。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="fade-in mb-12">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">例题精选</h2>
+            </div>
+            <div class="space-y-6">
+
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-indigo-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold">2020年</span>
+                            <span class="text-gray-500 text-sm">单选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer1')" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium"><span id="btn-text-1">显示解析</span></button>
+                    </div>
+                    <p class="text-gray-900 font-medium mb-4 text-lg">以粗集料为主的沥青混合料面层宜优先选用（ ）。</p>
+                    <div class="grid md:grid-cols-4 gap-3 mb-4">
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, true)"><span class="font-medium">A. 振动压路机</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">B. 钢轮压路机</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">C. 重型轮胎压路机</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">D. 双轮钢筒式压路机</span></div>
+                    </div>
+                    <div id="answer1" class="hidden bg-gray-50 rounded-lg p-4 border">
+                        <p class="font-bold text-gray-900 mb-1">正确答案：A</p>
+                        <p class="text-sm text-gray-700">26版教材P24。密级配沥青混凝土混合料复压优先采用重型轮胎压路机(≥25t)；对<span class="font-medium text-indigo-700">粗集料为主的混合料</span>，宜优先采用振动压路机复压(厚度宜大于30mm)。</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-purple-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-bold">2022年补考</span>
+                            <span class="text-gray-500 text-sm">单选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer2')" class="text-purple-600 hover:text-purple-800 text-sm font-medium"><span id="btn-text-2">显示解析</span></button>
+                    </div>
+                    <p class="text-gray-900 font-medium mb-4 text-lg">下列关于改性沥青混合料说法错误的是（ ）。</p>
+                    <div class="grid md:grid-cols-2 gap-3 mb-4">
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">A. 生产、摊铺、初终压温度高于普通沥青混合料</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">B. 宜使用履带式摊铺机摊铺</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, true)"><span class="font-medium">C. 摊铺速度大于普通沥青混合料</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">D. 纵横缝尽量避免出现冷接缝</span></div>
+                    </div>
+                    <div id="answer2" class="hidden bg-gray-50 rounded-lg p-4 border">
+                        <p class="font-bold text-gray-900 mb-1">正确答案：C</p>
+                        <p class="text-sm text-gray-700">26版教材P25。摊铺速度宜放慢至<span class="font-medium text-purple-700">1~3m/min</span>（普通为2~6m/min），故C错误。</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-green-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-bold">2024年</span>
+                            <span class="text-gray-500 text-sm">单选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer3')" class="text-green-600 hover:text-green-800 text-sm font-medium"><span id="btn-text-3">显示解析</span></button>
+                    </div>
+                    <p class="text-gray-900 font-medium mb-4 text-lg">关于温拌沥青混合料面层施工的说法，错误的是（ ）。</p>
+                    <div class="grid md:grid-cols-2 gap-3 mb-4">
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, true)"><span class="font-medium">A. 表面活性剂类干法添加型温拌添加剂的掺量一般为最佳沥青用量的0.5%~0.8%</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">B. 沥青混合料出料温度较热拌沥青混合料降低20°C以上</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">C. 料车装料时，一车料最少应分两层装载，每层应按3次以上装料</span></div>
+                        <div class="quiz-option p-3 border rounded-lg cursor-pointer" onclick="selectOption(this, false)"><span class="font-medium">D. 振动压路机在混合料温度低于90°C后不应开振碾压</span></div>
+                    </div>
+                    <div id="answer3" class="hidden bg-gray-50 rounded-lg p-4 border">
+                        <p class="font-bold text-gray-900 mb-1">正确答案：A</p>
+                        <p class="text-sm text-gray-700">26版教材P26。干法添加型掺量一般为<span class="font-bold">5%~6%</span>；湿法添加型为<span class="font-bold">0.5%~0.8%</span>。选项A把干法掺量说成了湿法掺量，故错误。</p>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded p-2 mt-2 text-xs text-yellow-800"><span class="font-bold">易错提醒：</span>干法5~6%，湿法0.5~0.8%，务必区分记忆！</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm">2026年一级建造师市政公用工程管理与实务 · 精讲课程</p>
+            <p class="text-xs mt-2 text-gray-600">道路工程第四节：面层施工（二）· 第8课</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function openImgModal(img) { document.getElementById('imgModalImg').src = img.src; document.getElementById('imgModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeImgModal(e) { if (e.target.id === 'imgModal' || e.target.classList.contains('img-modal-close')) { document.getElementById('imgModal').classList.remove('active'); document.body.style.overflow = ''; } }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { document.getElementById('imgModal').classList.remove('active'); document.body.style.overflow = ''; } });
+        function toggleAnswer(id) { const a = document.getElementById(id); const btn = document.getElementById('btn-text-' + id.slice(-1)); if (a.classList.contains('hidden')) { a.classList.remove('hidden'); btn.textContent = '隐藏解析'; } else { a.classList.add('hidden'); btn.textContent = '显示解析'; } }
+        function selectOption(el, ok) { el.parentElement.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('bg-green-100','border-green-500','bg-red-100','border-red-500')); el.classList.add(ok ? 'bg-green-100 border-green-500' : 'bg-red-100 border-red-500'); }
+        function scrollToSection(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+        const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; observer.observe(el); });
+    </script>
+    <script src="lesson-nav.js"></script>
+</body>
+</html>

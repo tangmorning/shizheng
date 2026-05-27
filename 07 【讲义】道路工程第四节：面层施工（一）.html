@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年一建市政精讲 - 第7课 面层施工（一）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .layer-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(10px);
+            background-color: rgba(102, 126, 234, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left: 4px solid #667eea;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(249, 115, 22, 0.1) 100%);
+            border-left: 4px solid #ef4444;
+        }
+
+        .process-step {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .process-step:hover {
+            transform: scale(1.05);
+        }
+
+        .process-arrow::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .img-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .img-modal.active { display: flex; }
+        .img-modal img {
+            max-width: 95vw;
+            max-height: 95vh;
+            object-fit: contain;
+            cursor: default;
+        }
+        .img-modal-close {
+            position: absolute;
+            top: 16px; right: 24px;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        .structure-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .diagram-layer {
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .paver-diagram {
+            background: repeating-linear-gradient(
+                45deg,
+                #e0e7ff,
+                #e0e7ff 10px,
+                #c7d2fe 10px,
+                #c7d2fe 20px
+            );
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 图片放大查看模态框 -->
+    <div id="imgModal" class="img-modal" onclick="closeImgModal(event)">
+        <span class="img-modal-close">&times;</span>
+        <img id="imgModalImg" src="" alt="" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- 顶部导航 -->
+    <nav class="sticky-nav border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="construction" class="w-8 h-8 text-indigo-600"></i>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">2026一建市政精讲</h1>
+                        <p class="text-xs text-gray-500">道路工程 · 第7课 面层施工（一）</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                    <a href="#overview" class="hover:text-indigo-600 transition">课程概览</a>
+                    <a href="#asphalt" class="hover:text-indigo-600 transition">沥青面层施工</a>
+                    <a href="#paving" class="hover:text-indigo-600 transition">摊铺作业</a>
+                    <a href="#summary" class="hover:text-indigo-600 transition">本课小结</a>
+                    <a href="#quiz" class="hover:text-indigo-600 transition">例题精选</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">第7课</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- 课程概览卡片 -->
+        <section id="overview" class="fade-in">
+            <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900">本节内容提示</h2>
+                        <div class="flex space-x-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">6个核心主题</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">3道精选例题</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">4个必背考点</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('asphalt')">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="flame" class="w-5 h-5 text-indigo-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1 text-sm">沥青类混合料</h3>
+                            <p class="text-xs text-gray-600">透层粘层封层·运输摊铺</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('modified')">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="shield" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1 text-sm">改性沥青混合料</h3>
+                            <p class="text-xs text-gray-600">SMA·改性剂·施工工艺</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('warm-mix')">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="thermometer" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1 text-sm">温拌沥青混合料</h3>
+                            <p class="text-xs text-gray-600">低温施工·节能环保</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('concrete')">
+                            <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="square" class="w-5 h-5 text-gray-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1 text-sm">水泥混凝土路面</h3>
+                            <p class="text-xs text-gray-600">配合比·接缝·养护</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('block')">
+                            <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="box" class="w-5 h-5 text-amber-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1 text-sm">砌块路面</h3>
+                            <p class="text-xs text-gray-600">石材·预制块·人行道</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('ancillary')">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="circle-dot" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1 text-sm">附属构筑物</h3>
+                            <p class="text-xs text-gray-600">路缘石·雨水口·检查井</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 一、沥青类混合料面层施工 -->
+        <section id="asphalt" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">一、沥青类混合料面层施工</h2>
+            </div>
+
+            <!-- 工艺流程 -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="workflow" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                    热拌普通沥青混合料路面工艺流程
+                </h3>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-gray-50 rounded-xl p-4">
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-sm font-medium text-gray-700">施工准备</div>
+                    <span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-sm font-medium text-gray-700">运输</div>
+                    <span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-sm font-medium text-gray-700">摊铺</div>
+                    <span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-sm font-medium text-gray-700">接缝处理</div>
+                    <span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-sm font-medium text-gray-700">压实成型</div>
+                    <span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 text-sm font-medium text-gray-700">养护</div>
+                    <span class="text-indigo-500 font-bold">→</span>
+                    <div class="process-step bg-indigo-600 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-medium">开放交通</div>
+                </div>
+            </div>
+
+            <!-- 强制性规定 -->
+            <div class="warning-box rounded-xl p-5 mb-6">
+                <div class="flex items-start space-x-3">
+                    <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-2">相关强制性规定（GB55011-2021）</h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <i data-lucide="thermometer" class="w-4 h-4 mr-2 mt-0.5 text-red-500 flex-shrink-0"></i>
+                                <span>热拌普通沥青混合料施工环境温度<span class="font-bold text-red-600">不应低于5℃</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="thermometer" class="w-4 h-4 mr-2 mt-0.5 text-red-500 flex-shrink-0"></i>
+                                <span>热拌改性沥青混合料施工环境温度<span class="font-bold text-red-600">不应低于10℃</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="layers" class="w-4 h-4 mr-2 mt-0.5 text-red-500 flex-shrink-0"></i>
+                                <span>沥青混合料分层摊铺时，应<span class="font-bold text-red-600">避免层间污染</span></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 施工准备 -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="clipboard-list" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                    （一）施工准备
+                </h3>
+
+                <!-- 透层、粘层、封层 标签页 -->
+                <div class="mb-6">
+                    <h4 class="font-bold text-gray-800 mb-3 text-md">1. 透层、粘层、封层</h4>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4" id="layerTabs">
+                        <button onclick="switchLayerTab('tack')" class="layer-tab tab-active px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="tack">透层</button>
+                        <button onclick="switchLayerTab('bond')" class="layer-tab px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition" data-tab="bond">粘层</button>
+                        <button onclick="switchLayerTab('seal')" class="layer-tab px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition" data-tab="seal">封层</button>
+                        <button onclick="switchLayerTab('structure')" class="layer-tab px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition" data-tab="structure">结构示意图</button>
+                    </div>
+
+                    <!-- 透层 -->
+                    <div id="tack" class="layer-content">
+                        <div class="bg-blue-50 rounded-xl p-5 border border-blue-200">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded mr-2">定义</span>
+                                <p class="text-sm text-gray-700">为使沥青混合料面层与非沥青材料基层结合良好，在基层上喷洒能很好渗入表面的沥青类材料薄层。</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-1">材料选择</p>
+                                    <p class="text-gray-600">渗透性好的<span class="font-medium text-blue-700">液体沥青</span>、<<span class="font-medium text-blue-700">乳化沥青</span></p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-1">洒布时机</p>
+                                    <p class="text-gray-600">石灰/水泥稳定土基层：<span class="font-medium text-blue-700">碾压成型后表面稍变干燥，但尚未硬化</span>时喷洒</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-1">养护要求</p>
+                                    <p class="text-gray-600">洒布后应<span class="font-medium text-blue-700">封闭交通</span>；养护时间根据品种和气候条件由试验确定</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-1">铺筑时机</p>
+                                    <p class="text-gray-600">液体沥青中的释放剂全部挥发或乳化沥青水分蒸发后，<<span class="font-medium text-blue-700">应及时铺筑</span>沥青混合料面层</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 粘层 -->
+                    <div id="bond" class="layer-content hidden">
+                        <div class="bg-purple-50 rounded-xl p-5 border border-purple-200">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded mr-2">定义</span>
+                                <p class="text-sm text-gray-700">为加强路面沥青层之间，沥青层与水泥混凝土路面之间的粘结而洒布的沥青材料薄层。</p>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-2">喷洒部位</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">沥青层之间</span>
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">沥青层与水泥混凝土之间</span>
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">既有结构连接面</span>
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">路缘石与沥青层连接面</span>
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">检查井等构筑物连接面</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-1">材料要求</p>
+                                    <p class="text-gray-600">宜采用<span class="font-medium text-purple-700">快裂或中裂乳化沥青</span>、<<span class="font-medium text-purple-700">改性乳化沥青</span>，也可采用<span class="font-medium text-purple-700">快凝或中凝液体石油沥青</span></p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-1">洒布时间</p>
+                                    <p class="text-gray-600"><span class="font-medium text-purple-700">宜在摊铺面层当天洒布</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 封层 -->
+                    <div id="seal" class="layer-content hidden">
+                        <div class="bg-green-50 rounded-xl p-5 border border-green-200">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded mr-2">定义</span>
+                                <p class="text-sm text-gray-700">铺筑在面层表面的称为上封层，铺筑在面层下面的称为下封层。</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-1">材料要求</p>
+                                    <p class="text-gray-600">封层油宜采用<span class="font-medium text-green-700">改性沥青</span>或<span class="font-medium text-green-700">改性乳化沥青</span></p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="font-medium text-gray-900 mb-1">集料要求</p>
+                                    <p class="text-gray-600">应<span class="font-medium text-green-700">质地坚硬、耐磨、洁净</span>且粒径与级配应符合要求</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm md:col-span-2">
+                                    <p class="font-medium text-gray-900 mb-1">施工方法</p>
+                                    <p class="text-gray-600">宜采用<span class="font-medium text-green-700">层铺法表面处治</span>或<span class="font-medium text-green-700">稀浆封层法</span>施工</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 结构示意图 -->
+                    <div id="structure" class="layer-content hidden">
+                        <div class="bg-gray-50 rounded-xl p-5 border border-gray-200">
+                            <h5 class="font-bold text-gray-900 mb-3 text-sm text-center">排水基层结构组成示意图</h5>
+                            <div class="max-w-lg mx-auto">
+                                <div class="structure-diagram shadow-lg">
+                                    <div class="diagram-layer bg-gray-800 text-white">上面层</div>
+                                    <div class="diagram-layer bg-purple-500 text-white text-xs">粘层</div>
+                                    <div class="diagram-layer bg-gray-700 text-white">中面层</div>
+                                    <div class="diagram-layer bg-purple-500 text-white text-xs">粘层</div>
+                                    <div class="diagram-layer bg-gray-600 text-white">下面层</div>
+                                    <div class="diagram-layer bg-purple-400 text-white text-xs">粘层（可选）</div>
+                                    <div class="diagram-layer bg-cyan-600 text-white">排水基层</div>
+                                    <div class="diagram-layer bg-blue-700 text-white">底基层</div>
+                                    <div class="diagram-layer bg-amber-700 text-white">路基</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-center gap-4 text-xs text-gray-600">
+                                <div class="flex items-center"><div class="w-3 h-3 bg-gray-600 rounded mr-1"></div>面层结构</div>
+                                <div class="flex items-center"><div class="w-3 h-3 bg-purple-500 rounded mr-1"></div>粘层</div>
+                                <div class="flex items-center"><div class="w-3 h-3 bg-cyan-600 rounded mr-1"></div>排水功能层</div>
+                                <div class="flex items-center"><div class="w-3 h-3 bg-blue-700 rounded mr-1"></div>基层/底基层</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 通用施工要求 -->
+                <div class="highlight-box rounded-lg p-4 mb-6">
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="info" class="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0"></i>
+                        <div class="text-sm text-gray-700">
+                            <p class="font-medium text-gray-900 mb-1">喷洒施工通用要求</p>
+                            <p>透层、粘层宜采用<span class="font-medium text-indigo-700">沥青洒布车或手动沥青洒布机</span>喷洒，喷洒应呈<span class="font-medium text-indigo-700">雾状</span>，洒布均匀。用量与渗透深度宜按设计及规范要求并通过试洒确定。</p>
+                            <p class="mt-2 text-red-600 font-medium">当气温在10℃以下，风力超过5级（含5级）时，不应喷洒透层、粘层、封层油。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 运输与布料 -->
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-3 text-md">2. 运输与布料</h4>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-green-700 font-bold text-xs">1</span>
+                                </div>
+                                <h5 class="font-medium text-gray-900 text-sm">绿色运输</h5>
+                            </div>
+                            <p class="text-xs text-gray-600">合理选择运输工具和线路，改进内燃机技术和使用清洁能源，防止泄漏，减少环境污染。</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-blue-700 font-bold text-xs">2</span>
+                                </div>
+                                <h5 class="font-medium text-gray-900 text-sm">防粘与覆盖</h5>
+                            </div>
+                            <p class="text-xs text-gray-600">装料前喷洒<span class="font-medium text-blue-700">脱模剂或防粘结剂</span>；运输中宜用<span class="font-medium text-blue-700">篷布覆盖</span>保温、防雨和防污染。</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-red-700 font-bold text-xs">3</span>
+                                </div>
+                                <h5 class="font-medium text-gray-900 text-sm">质量把关</h5>
+                            </div>
+                            <p class="text-xs text-gray-600">轮胎不得沾有泥土等脏物；不符合施工温度要求、结团成块、已遭雨淋的混合料<span class="font-medium text-red-600">不得使用</span>。</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm hover:shadow-md transition">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-amber-700 font-bold text-xs">4</span>
+                                </div>
+                                <h5 class="font-medium text-gray-900 text-sm">车辆等候</h5>
+                            </div>
+                            <p class="text-xs text-gray-600">高等级道路，摊铺机前等候的运料车宜在<span class="font-medium text-amber-700">5辆以上</span>。</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm hover:shadow-md transition md:col-span-2">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-indigo-700 font-bold text-xs">5</span>
+                                </div>
+                                <h5 class="font-medium text-gray-900 text-sm">卸料操作</h5>
+                            </div>
+                            <p class="text-xs text-gray-600">运料车应在摊铺机前<span class="font-medium text-indigo-700">100～300mm</span>外空挡等候，被摊铺机缓缓顶推前进并逐步卸料，避免撞击。每次卸料必须倒净，余料及时清除防止硬结。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 摊铺作业 -->
+        <section id="paving" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">（二）摊铺作业</h2>
+            </div>
+
+            <!-- 机械摊铺 -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="settings" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                    1. 机械摊铺
+                </h3>
+
+                <div class="space-y-4">
+                    <!-- 联合摊铺要求 -->
+                    <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-gray-900 flex items-center">
+                                <span class="w-6 h-6 bg-indigo-600 text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">1</span>
+                                联合摊铺配置
+                            </h4>
+                            <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded">高等级道路</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="text-gray-700"><span class="font-medium text-indigo-700">台数：</span>快速路、主干路宜采用两台以上摊铺机联合摊铺，表面层宜多机全幅摊铺</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="text-gray-700"><span class="font-medium text-indigo-700">宽度：</span>每台摊铺机铺筑宽度不宜超过6m</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="text-gray-700"><span class="font-medium text-indigo-700">间距：</span>前后错开10～20m呈梯队方式同步摊铺</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="text-gray-700"><span class="font-medium text-indigo-700">搭接：</span>两幅之间应有30～60mm宽度的搭接，并应避开车道轮迹带</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 md:col-span-2">
+                                <p class="text-gray-700"><span class="font-medium text-indigo-700">上下层错缝：</span>上下层搭接位置宜错开<span class="font-bold text-red-600">200mm以上</span></p>
+                            </div>
+                        </div>
+                        
+                        <!-- 梯队摊铺示意图 -->
+                        <div class="mt-4 paver-diagram p-4 rounded-lg">
+                            <p class="text-xs font-bold text-indigo-700 mb-2 text-center">梯队摊铺示意图</p>
+                            <div class="flex items-center justify-around text-xs text-center">
+                                <div class="bg-white px-3 py-2 rounded shadow-sm border border-indigo-200">
+                                    <p class="font-bold text-indigo-700">第1台摊铺机</p>
+                                    <p class="text-gray-500">先行10～20m</p>
+                                </div>
+                                <div class="text-indigo-500 font-bold text-lg">← 错开10~20m →</div>
+                                <div class="bg-white px-3 py-2 rounded shadow-sm border border-indigo-200">
+                                    <p class="font-bold text-indigo-700">第2台摊铺机</p>
+                                    <p class="text-gray-500">后续梯队</p>
+                                </div>
+                            </div>
+                            <div class="mt-2 text-center text-xs text-gray-600 bg-white/70 py-1 rounded">
+                                两幅搭接 30～60mm | 上下层错开 200mm以上 | 避开轮迹带
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 熨平板预热与摊铺速度 -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                            <h4 class="font-bold text-gray-900 flex items-center mb-3">
+                                <span class="w-6 h-6 bg-orange-600 text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">2</span>
+                                熨平板预热
+                            </h4>
+                            <p class="text-sm text-gray-700">摊铺前应提前<span class="font-bold text-orange-600">0.5～1h</span>预热摊铺机熨平板，使其不低于<span class="font-bold text-orange-600">100℃</span>。振捣或夯实装置应选择适宜的振动频率和振幅，以提高路面初始压实度。</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                            <h4 class="font-bold text-gray-900 flex items-center mb-3">
+                                <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">3</span>
+                                摊铺速度
+                            </h4>
+                            <p class="text-sm text-gray-700">必须<span class="font-medium text-blue-700">缓慢、均匀、连续不间断</span>地摊铺，不得随意变换速度或中途停顿。摊铺速度宜控制在<span class="font-bold text-blue-600">2～6m/min</span>范围内。</p>
+                            <p class="text-xs text-gray-500 mt-2">出现明显离析、波浪、裂缝、拖痕时，应分析原因及时消除。</p>
+                        </div>
+                    </div>
+
+                    <!-- 自动找平 -->
+                    <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 flex items-center mb-3">
+                            <span class="w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">4</span>
+                            自动找平方式
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-green-50 rounded-lg p-4 border border-green-200">
+                                <p class="font-medium text-green-800 mb-1 text-sm">下面层控制方式</p>
+                                <p class="text-xs text-gray-700">宜采用<span class="font-medium text-green-700">钢丝绳</span>或<span class="font-medium text-green-700">路缘石、平石</span>控制高程与摊铺厚度</p>
+                            </div>
+                            <div class="bg-purple-50 rounded-lg p-4 border border-purple-200">
+                                <p class="font-medium text-purple-800 mb-1 text-sm">上面层控制方式</p>
+                                <p class="text-xs text-gray-700">宜采用<span class="font-medium text-purple-700">导梁</span>或<span class="font-medium text-purple-700">平衡梁</span>的控制方式</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 最低摊铺温度 -->
+                    <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 flex items-center mb-3">
+                            <span class="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">5</span>
+                            最低摊铺温度
+                        </h4>
+                        <p class="text-sm text-gray-700 mb-3">根据以下因素按规范要求执行：<span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded text-xs font-medium">【马进口诀：中标后的风气】</span></p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">① 铺筑层厚度</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">② 气温</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">③ 沥青混合料种类</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">④ 风速</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">⑤ 下卧层表面温度</span>
+                        </div>
+                        <div class="mt-3 bg-red-50 rounded-lg p-3 border border-red-200">
+                            <p class="text-xs text-gray-700">例如：普通沥青混合料，下卧层表面温度15～20℃时，铺筑层厚度＜50mm、50-80mm、＞80mm对应的最低摊铺温度分别为<span class="font-bold text-red-600">140℃、135℃、130℃</span>。</p>
+                        </div>
+                    </div>
+
+                    <!-- 松铺系数 -->
+                    <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 flex items-center mb-3">
+                            <span class="w-6 h-6 bg-amber-600 text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">6</span>
+                            松铺系数
+                        </h4>
+                        <p class="text-sm text-gray-700 mb-3">应根据混合料类型、施工机械和施工工艺等通过<span class="font-medium text-amber-700">试铺试压</span>确定。施工中随时检查铺筑层厚度、路拱及横坡，并以总量与面积之比校验平均厚度。</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-50">
+                                        <th class="border border-gray-200 px-4 py-2 text-left">种类</th>
+                                        <th class="border border-gray-200 px-4 py-2 text-center">机械摊铺</th>
+                                        <th class="border border-gray-200 px-4 py-2 text-center">人工摊铺</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="border border-gray-200 px-4 py-2">沥青混凝土混合料</td>
+                                        <td class="border border-gray-200 px-4 py-2 text-center font-medium text-indigo-700">1.15~1.35</td>
+                                        <td class="border border-gray-200 px-4 py-2 text-center font-medium text-indigo-700">1.25~1.50</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="border border-gray-200 px-4 py-2">沥青碎石混合料</td>
+                                        <td class="border border-gray-200 px-4 py-2 text-center font-medium text-indigo-700">1.15～1.30</td>
+                                        <td class="border border-gray-200 px-4 py-2 text-center font-medium text-indigo-700">1.20～1.45</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 布料与离析控制 -->
+                    <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 flex items-center mb-3">
+                            <span class="w-6 h-6 bg-cyan-600 text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">7</span>
+                            布料与离析控制
+                        </h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-4 h-4 mr-2 mt-0.5 text-cyan-600 flex-shrink-0"></i>
+                                <span>螺旋布料器转动速度与摊铺速度应保持<span class="font-medium text-cyan-700">均衡</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-4 h-4 mr-2 mt-0.5 text-cyan-600 flex-shrink-0"></i>
+                                <span>布料器两侧应保持有不少于送料器<span class="font-medium text-cyan-700">2/3高度</span>的混合料</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-lucide="check" class="w-4 h-4 mr-2 mt-0.5 text-cyan-600 flex-shrink-0"></i>
+                                <span>摊铺的混合料，<<span class="font-medium text-cyan-700">不宜用人工反复修整</span></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 智能施工 -->
+                    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-5 border border-indigo-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 flex items-center mb-3">
+                            <span class="w-6 h-6 bg-indigo-600 text-white rounded-full flex items-center justify-center text-xs font-bold mr-2">8</span>
+                            数字化智能施工
+                        </h4>
+                        <p class="text-sm text-gray-700 mb-2">具备条件的道路宜采用数字化、网联化、智能化集成的先进施工技术：</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white text-indigo-700 rounded-full text-xs shadow-sm">卫星定位</span>
+                            <span class="px-3 py-1 bg-white text-indigo-700 rounded-full text-xs shadow-sm">三维数据模型(BIM)</span>
+                            <span class="px-3 py-1 bg-white text-indigo-700 rounded-full text-xs shadow-sm">激光控制</span>
+                            <span class="px-3 py-1 bg-white text-indigo-700 rounded-full text-xs shadow-sm">智能控制</span>
+                            <span class="px-3 py-1 bg-white text-indigo-700 rounded-full text-xs shadow-sm">智能引导</span>
+                            <span class="px-3 py-1 bg-white text-indigo-700 rounded-full text-xs shadow-sm">智能摊铺</span>
+                            <span class="px-3 py-1 bg-white text-indigo-700 rounded-full text-xs shadow-sm">智能压实</span>
+                            <span class="px-3 py-1 bg-white text-indigo-700 rounded-full text-xs shadow-sm">无人化摊铺</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 人工摊铺 -->
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="users" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                    2. 人工摊铺
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 mb-3 flex items-center">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-orange-600"></i>
+                            适用条件
+                        </h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center p-2 bg-orange-50 rounded-lg">
+                                <i data-lucide="check" class="w-4 h-4 mr-2 text-orange-600"></i>
+                                <span class="text-sm text-gray-700">路面狭窄部分</span>
+                            </div>
+                            <div class="flex items-center p-2 bg-orange-50 rounded-lg">
+                                <i data-lucide="check" class="w-4 h-4 mr-2 text-orange-600"></i>
+                                <span class="text-sm text-gray-700">平曲线半径过小的匝道或加宽部分</span>
+                            </div>
+                            <div class="flex items-center p-2 bg-orange-50 rounded-lg">
+                                <i data-lucide="check" class="w-4 h-4 mr-2 text-orange-600"></i>
+                                <span class="text-sm text-gray-700">小规模工程</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 mb-3 flex items-center">
+                            <i data-lucide="list-checks" class="w-4 h-4 mr-2 text-blue-600"></i>
+                            施工要点
+                        </h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 mt-0.5 flex-shrink-0">1</span>
+                                <span>半幅施工时，路中一侧宜预先设置<span class="font-medium text-blue-700">挡板</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 mt-0.5 flex-shrink-0">2</span>
+                                <span>摊铺时应<span class="font-medium text-blue-700">扣锹布料</span>，<<span class="font-bold text-red-600">不得扬锹远甩</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 mt-0.5 flex-shrink-0">3</span>
+                                <span>边摊铺边整平，<<span class="font-medium text-blue-700">严防集料离析</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 mt-0.5 flex-shrink-0">4</span>
+                                <span>摊铺<span class="font-medium text-blue-700">不得中途停顿</span>，并尽快碾压</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 mt-0.5 flex-shrink-0">5</span>
+                                <span>低温施工时，卸下的沥青混合料应<span class="font-medium text-blue-700">覆盖篷布保温</span></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 其他面层施工概览 -->
+        <section class="fade-in space-y-6">
+            <div class="flex items-center space-x-3 mb-2">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">后续课程内容概览</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div id="modified" class="glass-card rounded-xl p-5 border-l-4 border-purple-500">
+                    <div class="flex items-center mb-2">
+                        <i data-lucide="shield" class="w-5 h-5 text-purple-600 mr-2"></i>
+                        <h3 class="font-bold text-gray-900">改性沥青混合料</h3>
+                    </div>
+                    <p class="text-xs text-gray-600">SMA路面施工技术、改性剂类型、施工温度控制及特殊工艺要求。</p>
+                </div>
+
+                <div id="warm-mix" class="glass-card rounded-xl p-5 border-l-4 border-green-500">
+                    <div class="flex items-center mb-2">
+                        <i data-lucide="thermometer" class="w-5 h-5 text-green-600 mr-2"></i>
+                        <h3 class="font-bold text-gray-900">温拌沥青混合料</h3>
+                    </div>
+                    <p class="text-xs text-gray-600">温拌剂作用机理、降低施工温度、节能减排与延长施工季节技术。</p>
+                </div>
+
+                <div id="concrete" class="glass-card rounded-xl p-5 border-l-4 border-gray-500">
+                    <div class="flex items-center mb-2">
+                        <i data-lucide="square" class="w-5 h-5 text-gray-600 mr-2"></i>
+                        <h3 class="font-bold text-gray-900">水泥混凝土路面</h3>
+                    </div>
+                    <p class="text-xs text-gray-600">配合比设计、模板安装、混凝土浇筑、接缝处理及养护开放交通。</p>
+                </div>
+
+                <div id="block" class="glass-card rounded-xl p-5 border-l-4 border-amber-500">
+                    <div class="flex items-center mb-2">
+                        <i data-lucide="box" class="w-5 h-5 text-amber-600 mr-2"></i>
+                        <h3 class="font-bold text-gray-900">砌块路面</h3>
+                    </div>
+                    <p class="text-xs text-gray-600">石材与预制混凝土砌块铺装、砂垫层施工、人行道与广场施工工艺。</p>
+                </div>
+            </div>
+
+            <div id="ancillary" class="glass-card rounded-xl p-5 border-l-4 border-blue-500 md:max-w-md">
+                <div class="flex items-center mb-2">
+                    <i data-lucide="circle-dot" class="w-5 h-5 text-blue-600 mr-2"></i>
+                    <h3 class="font-bold text-gray-900">道路附属构筑物施工</h3>
+                </div>
+                <p class="text-xs text-gray-600">路缘石、雨水口、检查井等附属构筑物的安装技术与质量要求。</p>
+            </div>
+        </section>
+
+        <!-- 本课小结 -->
+        <section id="summary" class="fade-in">
+            <div class="glass-card rounded-2xl p-8 bg-gradient-to-br from-indigo-600 to-purple-700 text-white">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <i data-lucide="star" class="w-6 h-6 mr-2 text-yellow-300"></i>
+                    本课小结（核心考点）
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">1</span>
+                            <h4 class="font-bold">功能层（透层、粘层、封层）的用处</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">透层：半刚性基层（稍干未硬化时洒）/级配碎石（提前1-2天）；粘层：除透层之外（当天洒）；封层：阻止水下渗。</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">2</span>
+                            <h4 class="font-bold">沥青混合料运输与布料要求</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">篷布覆盖保温防雨防污染；不合格料（温度不符、结团、雨淋）不得使用；高等级道路等候≥5辆；卸料倒净防硬结。</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">3</span>
+                            <h4 class="font-bold">沥青混合料机械摊铺施工要求</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">联合摊铺：每台≤6m，错开10-20m梯队作业，搭接30-60mm，上下层错开200mm以上；下面层钢丝绳/路缘石控制，上面层导梁/平衡梁控制。</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">4</span>
+                            <h4 class="font-bold">沥青混合料人工摊铺要求</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">适用：狭窄部分、小半径匝道、小规模工程；要点：设挡板、扣锹布料（严禁扬锹远甩）、边摊边整平、防离析、不停顿、尽快碾压、低温保温。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 例题精选 -->
+        <section id="quiz" class="fade-in mb-12">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">例题精选</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 题目1 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-indigo-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold">2022年补考</span>
+                            <span class="text-gray-500 text-sm">单选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer1')" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-1">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">两台摊铺机联合摊铺沥青混合料时，两幅之间的搭接，并应避开（）。</p>
+                    
+                    <div class="grid md:grid-cols-5 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">A. 道路中线</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">B. 车道轮迹带</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">C. 分幅标线</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">D. 车道停车线</span>
+                        </div>
+                    </div>
+
+                    <div id="answer1" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：B</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P23。城市快速路、主干路宜采用两台以上摊铺机联合摊铺，其表面层宜采用多机全幅摊铺，以减少施工接缝。每台摊铺机的摊铺宽度宜小于6m。通常采用两台或多台摊铺机前后错开10-20m呈梯队方式同步摊铺，两幅之间应有30-60mm宽度的搭接，并应<span class="font-medium text-indigo-700">避开车道轮迹带</span>，上下层搭接位置宜错开200mm以上。</p>
+                                <div class="flex items-center space-x-2 text-xs text-gray-500">
+                                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                                    <span>考点：联合摊铺搭接位置要求</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目2 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-purple-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-bold">2018年</span>
+                            <span class="text-gray-500 text-sm">单选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer2')" class="text-purple-600 hover:text-purple-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-2">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">关于沥青混合料人工摊铺施工的说法，错误的是（）。</p>
+                    
+                    <div class="grid md:grid-cols-4 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">A. 路面狭窄部分，可采用人工摊铺作业</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">B. 卸料点距摊铺点较远时，可扬锹远甩</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">C. 半幅施工时，路中一侧宜预先设置挡板</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">D. 边摊铺边整平，严防集料离析</span>
+                        </div>
+                    </div>
+
+                    <div id="answer2" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：B</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P23。选项B错误：摊铺时应<span class="font-medium text-purple-700">扣锹布料，不得扬锹远甩</span>。扬锹远甩会造成混合料离析，严重影响路面质量。</p>
+                                <div class="bg-yellow-50 border border-yellow-200 rounded p-2 mt-2 text-xs text-yellow-800">
+                                    <span class="font-bold">易错提醒：</span>人工摊铺的"不得扬锹远甩"是高频考点，需与"扣锹布料"对应记忆。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目3 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-green-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-bold">2020年二建</span>
+                            <span class="text-gray-500 text-sm">多选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer3')" class="text-green-600 hover:text-green-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-3">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">关于粘层油喷洒部位的说法，正确的有（）。</p>
+                    
+                    <div class="grid md:grid-cols-5 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">A. 沥青混合料上面层与下面层之间</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">B. 沥青混合料下面层与基层之间</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">C. 水泥混凝土路面与加铺沥青混合料层之间</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">D. 沥青稳定碎石基层与加铺沥青混合料层之间</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">E. 既有检查井等构筑物与沥青混合料层之间</span>
+                        </div>
+                    </div>
+
+                    <div id="answer3" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：A、C、D、E</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P22。双层式或多层式热拌热铺沥青混合料面层之间应喷洒粘层油；水泥混凝土路面、沥青稳定碎石基层、旧沥青路面上加铺沥青混合料时，也应在既有结构、路缘石和检查井等构筑物与沥青混合料层连接面喷洒粘层油。</p>
+                                <div class="bg-red-50 border border-red-200 rounded p-2 mt-2 text-xs text-red-800">
+                                    <span class="font-bold">选项B辨析：</span>"下面层与基层之间"应喷洒<span class="font-medium">透层油</span>，而非粘层油。透层用于沥青面层与非沥青材料基层之间，粘层用于沥青层之间或沥青层与既有结构之间。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm">2026年一级建造师市政公用工程管理与实务 · 精讲课程</p>
+            <p class="text-xs mt-2 text-gray-600">道路工程第四节：面层施工（一）· 第7课</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化图标
+        lucide.createIcons();
+
+        // 图片放大查看
+        function openImgModal(img) {
+            document.getElementById('imgModalImg').src = img.src;
+            document.getElementById('imgModalImg').alt = img.alt;
+            document.getElementById('imgModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeImgModal(e) {
+            if (e.target.id === 'imgModal' || e.target.classList.contains('img-modal-close')) {
+                document.getElementById('imgModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('imgModal').classList.contains('active')) {
+                document.getElementById('imgModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // 标签切换功能（透层粘层封层）
+        function switchLayerTab(tabName) {
+            document.querySelectorAll('.layer-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            document.querySelectorAll('.layer-tab').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-gray-600');
+                if(btn.dataset.tab === tabName) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-gray-600');
+                }
+            });
+        }
+
+        // 切换答案显示
+        function toggleAnswer(id) {
+            const answer = document.getElementById(id);
+            const btnText = document.getElementById('btn-text-' + id.slice(-1));
+            
+            if(answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                btnText.textContent = '隐藏解析';
+            } else {
+                answer.classList.add('hidden');
+                btnText.textContent = '显示解析';
+            }
+        }
+
+        // 选择题选项选择效果
+        function selectOption(element, isCorrect) {
+            const parent = element.parentElement;
+            parent.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+            });
+            
+            if(isCorrect) {
+                element.classList.add('bg-green-100', 'border-green-500');
+            } else {
+                element.classList.add('bg-red-100', 'border-red-500');
+            }
+        }
+
+        // 平滑滚动
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if(el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 滚动动画观察器
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+    <script src="lesson-nav.js"></script>
+</body>
+</html>

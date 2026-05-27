@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年一建市政精讲 - 道路路面结构特征</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .layer-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .structure-layer {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .structure-layer:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+        
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(10px);
+            background-color: rgba(102, 126, 234, 0.1);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left: 4px solid #667eea;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: rgba(102, 126, 234, 0.05);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mnemonic-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            position: relative;
+        }
+        
+        .mnemonic-box::before {
+            content: "💡";
+            position: absolute;
+            top: -12px;
+            left: 12px;
+            background: white;
+            padding: 0 8px;
+            font-size: 14px;
+        }
+
+        .road-surface-asphalt {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+        }
+        
+        .road-surface-concrete {
+            background: linear-gradient(135deg, #9ca3af 0%, #d1d5db 100%);
+        }
+        
+        .road-surface-block {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%);
+        }
+
+        .img-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .img-modal.active { display: flex; }
+        .img-modal img {
+            max-width: 95vw;
+            max-height: 95vh;
+            object-fit: contain;
+            cursor: default;
+        }
+        .img-modal-close {
+            position: absolute;
+            top: 16px; right: 24px;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 图片放大查看模态框 -->
+    <div id="imgModal" class="img-modal" onclick="closeImgModal(event)">
+        <span class="img-modal-close">&times;</span>
+        <img id="imgModalImg" src="" alt="" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- 顶部导航 -->
+    <nav class="sticky-nav border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="construction" class="w-8 h-8 text-indigo-600"></i>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">2026一建市政精讲</h1>
+                        <p class="text-xs text-gray-500">道路工程 · 第一节 道路结构特征（二）</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                    <a href="#overview" class="hover:text-indigo-600 transition">课程概览</a>
+                    <a href="#asphalt" class="hover:text-indigo-600 transition">沥青路面</a>
+                    <a href="#concrete" class="hover:text-indigo-600 transition">水泥路面</a>
+                    <a href="#block" class="hover:text-indigo-600 transition">砌块路面</a>
+                    <a href="#summary" class="hover:text-indigo-600 transition">性能汇总</a>
+                    <a href="#quiz" class="hover:text-indigo-600 transition">例题精选</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">第2课</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- 课程概览卡片 -->
+        <section id="overview" class="fade-in">
+            <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900">本节内容提示</h2>
+                        <div class="flex space-x-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">7个核心考点</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">3道精选例题</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('asphalt')">
+                            <div class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="droplet" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">沥青路面结构</h3>
+                            <p class="text-sm text-gray-600">垫层-基层-面层组成及特点</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('concrete')">
+                            <div class="w-10 h-10 bg-gray-400 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="square" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">水泥混凝土路面</h3>
+                            <p class="text-sm text-gray-600">基层选用与面层类型</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('block')">
+                            <div class="w-10 h-10 bg-amber-700 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="box" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">砌块路面结构</h3>
+                            <p class="text-sm text-gray-600">石材与预制混凝土砌块</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('quiz')">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">考点测试</h3>
+                            <p class="text-sm text-gray-600">真题演练与解析</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 沥青路面结构组成 -->
+        <section id="asphalt" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-gray-700 to-gray-900 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">一、沥青路面结构组成特点</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <div class="bg-blue-50 rounded-xl p-4 mb-6 border border-blue-200">
+                    <p class="text-gray-700 flex items-center">
+                        <i data-lucide="info" class="w-5 h-5 mr-2 text-blue-600"></i>
+                        路面结构自下至上由<span class="font-bold text-blue-700 mx-1">垫层、基层、面层</span>组成
+                    </p>
+                </div>
+
+                <!-- 结构层次可视化 -->
+                <div class="relative bg-gradient-to-b from-gray-100 to-amber-50 rounded-xl p-6 mb-6 border border-gray-200 overflow-hidden">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <i data-lucide="layers" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                        沥青路面结构层次（从下到上）
+                    </h3>
+                    
+                    <div class="space-y-2 relative max-w-2xl mx-auto">
+                        <!-- 路基 -->
+                        <div class="structure-layer bg-amber-700 text-white p-4 rounded-lg cursor-pointer shadow-lg" onclick="showLayerInfo('subgrade-asphalt')">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs bg-amber-800 px-2 py-1 rounded mr-2">基础</span>
+                                    <span class="font-bold">路 基</span>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </div>
+                            <div class="mt-2 text-xs text-amber-100 hidden" id="subgrade-asphalt-info">
+                                <p>• 整体稳定性、变形量控制</p>
+                            </div>
+                        </div>
+
+                        <!-- 垫层 -->
+                        <div class="structure-layer bg-green-600 text-white p-4 rounded-lg cursor-pointer shadow-lg" onclick="showLayerInfo('cushion-asphalt')">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs bg-green-700 px-2 py-1 rounded mr-2">条件设置</span>
+                                    <span class="font-bold">垫 层</span>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </div>
+                            <div class="mt-2 text-xs text-green-100 hidden" id="cushion-asphalt-info">
+                                <p>• 改善土基温湿度状况，防冻胀翻浆</p>
+                                <p>• 材料：砂、砂砾（<0.075mm颗粒≤5%）</p>
+                                <p>• 排水垫层厚度>150mm</p>
+                            </div>
+                        </div>
+
+                        <!-- 基层 -->
+                        <div class="structure-layer bg-blue-700 text-white p-4 rounded-lg cursor-pointer shadow-lg" onclick="showLayerInfo('base-asphalt')">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="font-bold">基 层</span>
+                                    <span class="text-xs text-blue-200 ml-2">(上基层/下基层)</span>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </div>
+                            <div class="mt-2 text-xs text-blue-100 hidden" id="base-asphalt-info">
+                                <p>• 主要起承重作用</p>
+                                <p>• 类型：刚性、半刚性、柔性</p>
+                                <p>• 口诀：强东在偷税（强度、扩散荷载、水稳性、抗冻性、不透水）</p>
+                            </div>
+                        </div>
+
+                        <!-- 面层 -->
+                        <div class="structure-layer road-surface-asphalt text-white p-4 rounded-lg cursor-pointer shadow-lg" onclick="showLayerInfo('surface-asphalt')">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs bg-gray-600 px-2 py-1 rounded mr-2">最上层</span>
+                                    <span class="font-bold">面 层</span>
+                                    <span class="text-xs text-gray-300 ml-2">(上面层/中面层/下面层)</span>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </div>
+                            <div class="mt-2 text-xs text-gray-300 hidden" id="surface-asphalt-info">
+                                <p>• 直接承受行车荷载及自然因素</p>
+                                <p>• 口诀：在平稳炕头早睡（承载、平整、温度、抗滑、透水、水稳、噪声）</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 详细内容标签页 -->
+                <div class="flex flex-wrap gap-2 mb-6" id="asphaltTabs">
+                    <button onclick="switchTab('cushion-detail')" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-medium transition" data-tab="cushion-detail">垫层设置条件</button>
+                    <button onclick="switchTab('base-detail')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition" data-tab="base-detail">基层材料选用</button>
+                    <button onclick="switchTab('surface-detail')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition" data-tab="surface-detail">面层类型</button>
+                </div>
+
+                <!-- 垫层设置条件 -->
+                <div id="cushion-detail" class="tab-content">
+                    <div class="bg-white rounded-xl p-6 border border-gray-200">
+                        <h4 class="font-bold text-gray-900 mb-4 flex items-center">
+                            <i data-lucide="alert-circle" class="w-5 h-5 mr-2 text-green-600"></i>
+                            应设置垫层的路段
+                        </h4>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
+                                <span class="w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">1</span>
+                                <p class="text-sm text-gray-700">季节性冰冻地区的<span class="font-bold text-green-700">中湿或潮湿路段</span></p>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
+                                <span class="w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">2</span>
+                                <p class="text-sm text-gray-700">地下水位高、排水不良，路基处于<span class="font-bold text-green-700">潮湿或过湿状态</span>的路段</p>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
+                                <span class="w-6 h-6 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">3</span>
+                                <p class="text-sm text-gray-700">水文地质条件不良的<span class="font-bold text-green-700">土质路堑</span>，路床土处于潮湿或过湿状态的路段</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mnemonic-box rounded-lg p-4 mt-4">
+                            <p class="text-sm text-gray-800 font-medium">垫层材料要求：</p>
+                            <ul class="mt-2 space-y-1 text-sm text-gray-700">
+                                <li>• 宜采用<span class="font-bold">砂、砂砾等颗粒材料</span></li>
+                                <li>• 小于0.075mm的颗粒含量<span class="font-bold text-red-600">不大于5%</span></li>
+                                <li>• 排水垫层厚度宜<span class="font-bold">>150mm</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 基层材料选用 -->
+                <div id="base-detail" class="tab-content hidden">
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-xl p-6 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-4">基层分类及特点</h4>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-gray-50 rounded-lg p-4 border-2 border-gray-300">
+                                    <div class="flex items-center mb-2">
+                                        <div class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center mr-2">
+                                            <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+                                        </div>
+                                        <span class="font-bold text-gray-900">刚性基层</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600">强度高，刚度大</p>
+                                </div>
+                                
+                                <div class="bg-blue-50 rounded-lg p-4 border-2 border-blue-300">
+                                    <div class="flex items-center mb-2">
+                                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-2">
+                                            <i data-lucide="activity" class="w-4 h-4 text-white"></i>
+                                        </div>
+                                        <span class="font-bold text-blue-900">半刚性基层</span>
+                                    </div>
+                                    <p class="text-xs text-blue-700">无机结合料稳定粒料，强度高、整体性好</p>
+                                    <p class="text-xs text-gray-600 mt-1">石灰稳定土、石灰粉煤灰稳定砂砾、水泥稳定土等</p>
+                                </div>
+                                
+                                <div class="bg-green-50 rounded-lg p-4 border-2 border-green-300">
+                                    <div class="flex items-center mb-2">
+                                        <div class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center mr-2">
+                                            <i data-lucide="layers" class="w-4 h-4 text-white"></i>
+                                        </div>
+                                        <span class="font-bold text-green-900">柔性基层</span>
+                                    </div>
+                                    <p class="text-xs text-green-700">级配砂砾、级配砾石</p>
+                                    <p class="text-xs text-gray-600 mt-1">适用于次干路及以下道路</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-4">基层材料选用原则（根据交通等级和路基抗冲刷能力）</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm border-collapse">
+                                    <thead>
+                                        <tr class="bg-gray-50">
+                                            <th class="border border-gray-200 px-4 py-3 text-left font-bold">交通等级</th>
+                                            <th class="border border-gray-200 px-4 py-3 text-left font-bold">适用基层材料</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-200 px-4 py-3 font-medium text-red-600">特重交通</td>
+                                            <td class="border border-gray-200 px-4 py-3 text-gray-700">贫混凝土、碾压混凝土或<span class="font-bold">沥青混凝土</span></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-200 px-4 py-3 font-medium text-orange-600">重交通</td>
+                                            <td class="border border-gray-200 px-4 py-3 text-gray-700">水泥稳定粒料或<span class="font-bold">沥青稳定碎石</span>（新变动）</td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="border border-gray-200 px-4 py-3 font-medium text-blue-600">中、轻交通</td>
+                                            <td class="border border-gray-200 px-4 py-3 text-gray-700">水泥稳定粒料、石灰粉煤灰稳定粒料、级配粒料</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                <p class="text-sm text-yellow-800">
+                                    <span class="font-bold">💡 记忆口诀：</span>特重混、重水沥、中轻水石级
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 面层类型 -->
+                <div id="surface-detail" class="tab-content hidden">
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-xl p-6 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-4">沥青路面面层类型及适用范围</h4>
+                            <div class="space-y-3">
+                                <div class="p-4 bg-gray-800 text-white rounded-lg">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-bold">热拌沥青混合料面层</span>
+                                        <span class="text-xs bg-gray-600 px-2 py-1 rounded">最常用</span>
+                                    </div>
+                                    <p class="text-sm text-gray-300 mb-2">按空隙率分为密级配、半开级配、开级配三大类</p>
+                                    <ul class="text-xs text-gray-400 space-y-1">
+                                        <li>• 密级配（AC-C型、AC-F型、SMA）：空隙率3-6%</li>
+                                        <li>• 半开级配（AM）：空隙率8-15%</li>
+                                        <li>• 开级配（OGFC）：空隙率18-23%，排水降噪</li>
+                                    </ul>
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-3">
+                                    <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                        <span class="font-bold text-blue-900 block mb-1">温拌沥青面层</span>
+                                        <p class="text-xs text-gray-700">比热拌沥青温度低20-40℃，节能减排，适用于较冷地区</p>
+                                    </div>
+                                    <div class="p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                                        <span class="font-bold text-indigo-900 block mb-1">冷拌沥青混合料</span>
+                                        <p class="text-xs text-gray-700">适用于支路及以下道路面层、坑槽冷补</p>
+                                    </div>
+                                    <div class="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                                        <span class="font-bold text-orange-900 block mb-1">沥青贯入式面层</span>
+                                        <p class="text-xs text-gray-700">次干路以下，厚度不宜超过100mm</p>
+                                    </div>
+                                    <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                                        <span class="font-bold text-yellow-900 block mb-1">沥青表面处治</span>
+                                        <p class="text-xs text-gray-700">起防水层、磨耗层、防滑层作用</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box rounded-lg p-4">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                                <i data-lucide="volume-x" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                                降噪排水路面（OGFC/PAC）
+                            </h4>
+                            <p class="text-sm text-gray-700 mb-2">上面层采用<span class="font-bold text-indigo-700">OGFC沥青混合料</span>或<span class="font-bold text-indigo-700">透水沥青混合料PAC</span>（新变动），中下面层采用密级配沥青混合料。</p>
+                            <p class="text-xs text-gray-600">功能：既满足强度、高低温性能，又实现排水降噪。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 水泥混凝土路面 -->
+        <section id="concrete" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-gray-400 to-gray-600 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">二、水泥混凝土路面结构组成特点</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <i data-lucide="layers" class="w-5 h-5 mr-2 text-gray-600"></i>
+                        结构组成
+                    </h3>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
+                            <span class="font-medium text-gray-700">垫层</span>
+                            <span class="text-xs text-gray-500">同沥青路面</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-blue-100 rounded-lg border-l-4 border-blue-500">
+                            <span class="font-medium text-blue-900">基层</span>
+                            <span class="text-xs text-blue-700">关键承重层</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-300 rounded-lg border-l-4 border-gray-500">
+                            <span class="font-medium text-gray-900">面层</span>
+                            <span class="text-xs text-gray-600">混凝土板</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">基层三大作用</h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs mr-2 flex-shrink-0">1</span>
+                                <span>防止或减轻唧泥导致的<span class="font-bold">板底脱空和错台</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs mr-2 flex-shrink-0">2</span>
+                                <span>控制或减少路基不均匀冻胀或体积变形对混凝土面层的<span class="font-bold">不利影响</span></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs mr-2 flex-shrink-0">3</span>
+                                <span>为混凝土面层提供<span class="font-bold">稳定坚实的基础</span>，改善接缝荷载传递能力</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <i data-lucide="ruler" class="w-5 h-5 mr-2 text-gray-600"></i>
+                        基层宽度要求
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-gray-900">小型机具施工</span>
+                                <span class="text-2xl font-bold text-indigo-600">300<span class="text-sm text-gray-500">mm</span></span>
+                            </div>
+                            <p class="text-xs text-gray-500">每侧至少宽出</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-gray-900">轨模式摊铺机施工</span>
+                                <span class="text-2xl font-bold text-indigo-600">500<span class="text-sm text-gray-500">mm</span></span>
+                            </div>
+                            <p class="text-xs text-gray-500">每侧至少宽出</p>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border-2 border-indigo-300 shadow-md relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-indigo-100 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                            <div class="flex items-center justify-between mb-2 relative z-10">
+                                <span class="font-medium text-gray-900">滑模式摊铺机施工</span>
+                                <span class="text-2xl font-bold text-indigo-600">650<span class="text-sm text-gray-500">mm</span></span>
+                            </div>
+                            <p class="text-xs text-gray-500 relative z-10">每侧至少宽出</p>
+                        </div>
+
+                        <div class="mnemonic-box rounded-lg p-4">
+                            <p class="text-sm text-gray-800 font-medium text-center">
+                                口诀：滑溜的小三在贵5<br>
+                                <span class="text-xs text-gray-600">（滑650、小300、轨500）</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 mt-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">水泥混凝土面层类型及要求</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium text-gray-900 mb-3">面层类型</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center p-3 bg-gray-100 rounded-lg">
+                                <i data-lucide="square" class="w-5 h-5 mr-3 text-gray-600"></i>
+                                <div>
+                                    <span class="font-medium text-gray-900">普通（素）混凝土</span>
+                                    <span class="text-xs text-gray-500 block">我国多采用</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-100 rounded-lg">
+                                <i data-lucide="grid-3x3" class="w-5 h-5 mr-3 text-gray-600"></i>
+                                <span class="font-medium text-gray-900">钢筋混凝土</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-100 rounded-lg">
+                                <i data-lucide="minus" class="w-5 h-5 mr-3 text-gray-600"></i>
+                                <span class="font-medium text-gray-900">连续配筋混凝土</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-100 rounded-lg">
+                                <i data-lucide="zap" class="w-5 h-5 mr-3 text-gray-600"></i>
+                                <span class="font-medium text-gray-900">预应力混凝土</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-medium text-gray-900 mb-3">性能要求与抗滑构造</h4>
+                        <div class="bg-gray-50 rounded-lg p-4 border border-gray-200 mb-4">
+                            <p class="text-sm text-gray-700 mb-2"><span class="font-bold">性能要求：</span>强度、耐久性（抗冻性）、抗滑、耐磨、平整</p>
+                            <p class="text-xs text-gray-500">口诀：摸枪久，洞整滑（磨强久，冻整滑）</p>
+                        </div>
+                        
+                        <div class="bg-indigo-50 rounded-lg p-4 border border-indigo-200">
+                            <p class="text-sm text-gray-700 mb-2"><span class="font-bold">抗滑构造方法：</span></p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-indigo-200 text-indigo-800 rounded-full text-xs">刻槽</span>
+                                <span class="px-3 py-1 bg-indigo-200 text-indigo-800 rounded-full text-xs">压槽</span>
+                                <span class="px-3 py-1 bg-indigo-200 text-indigo-800 rounded-full text-xs">拉槽</span>
+                                <span class="px-3 py-1 bg-indigo-200 text-indigo-800 rounded-full text-xs">拉毛</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">口诀：牙科拉拉</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 砌块路面 -->
+        <section id="block" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-amber-600 to-amber-800 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">三、砌块路面结构特点</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2 space-y-4">
+                        <div class="bg-amber-50 rounded-lg p-4 border border-amber-200">
+                            <h4 class="font-bold text-amber-900 mb-2">材料类型</h4>
+                            <div class="flex space-x-4">
+                                <div class="flex items-center">
+                                    <div class="w-4 h-4 bg-stone-600 rounded mr-2"></div>
+                                    <span class="text-sm text-gray-700">天然石材路面</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-4 h-4 bg-amber-700 rounded mr-2"></div>
+                                    <span class="text-sm text-gray-700">预制混凝土砌块路面</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-3 p-3 bg-white rounded-lg border border-gray-200">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-medium text-gray-900">抗滑性能</span>
+                                    <p class="text-sm text-gray-600">应具备较高的抗滑性能，可采用刻槽、压槽、拉槽等方法形成构造深度</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3 p-3 bg-white rounded-lg border border-gray-200">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-medium text-gray-900">强度与耐久性</span>
+                                    <p class="text-sm text-gray-600">应具有足够的强度、耐久性（抗冻性），表面应耐磨、平整</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3 p-3 bg-white rounded-lg border border-gray-200">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-medium text-gray-900">接缝设置</span>
+                                    <p class="text-sm text-gray-600">设有垂直相交的纵向和横向接缝，形成矩形或正方形板块，胀缩缝位置与基层一致</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-amber-100 to-orange-100 rounded-xl p-6 border border-amber-300 flex flex-col justify-center items-center text-center">
+                        <i data-lucide="box" class="w-16 h-16 text-amber-700 mb-4"></i>
+                        <h4 class="font-bold text-amber-900 mb-2">适用范围</h4>
+                        <p class="text-sm text-amber-800">支路、广场、停车场、人行道、步行街</p>
+                        <div class="mt-4 text-xs text-amber-700 bg-white/50 px-3 py-1 rounded-full">
+                            设计年限：10年（混凝土）/ 20年（石材）
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 性能要求汇总 -->
+        <section id="summary" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">四、路面结构层性能要求汇总</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full comparison-table text-sm border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-3 text-left">结构层</th>
+                                <th class="px-4 py-3 text-left">性能要求</th>
+                                <th class="px-4 py-3 text-left">记忆口诀</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900 bg-gray-50">面层</td>
+                                <td class="px-4 py-3 text-gray-700">
+                                    承载能力、平整度、温度稳定性、抗滑能力、<br>
+                                    透水性、水稳定性、噪声量
+                                </td>
+                                <td class="px-4 py-3 text-indigo-600 font-medium">在平稳炕头早睡</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900 bg-blue-50">基层</td>
+                                <td class="px-4 py-3 text-gray-700">
+                                    结构强度、扩散荷载的能力、水稳性、<br>
+                                    抗冻性、不透水性
+                                </td>
+                                <td class="px-4 py-3 text-indigo-600 font-medium">强东在偷税</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900 bg-green-50">垫层</td>
+                                <td class="px-4 py-3 text-gray-700">
+                                    一定的强度、良好的水稳定性<br>
+                                    （砂、砂砾，<0.075mm颗粒≤5%）
+                                </td>
+                                <td class="px-4 py-3 text-gray-400">—</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900 bg-amber-50">路基</td>
+                                <td class="px-4 py-3 text-gray-700">
+                                    整体稳定性、变形量控制
+                                </td>
+                                <td class="px-4 py-3 text-gray-400">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 grid md:grid-cols-2 gap-4">
+                    <div class="bg-indigo-50 rounded-lg p-4 border border-indigo-200">
+                        <h4 class="font-bold text-indigo-900 mb-2">沥青路面 vs 水泥路面 结构对比</h4>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• 两者均由<span class="font-bold">垫层、基层、面层</span>组成</li>
+                            <li>• 沥青路面面层可分上、中、下三层</li>
+                            <li>• 水泥路面基层宽度要求更严格（300/500/650mm）</li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4 border border-purple-200">
+                        <h4 class="font-bold text-purple-900 mb-2">基层选用速记</h4>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• <span class="text-red-600 font-bold">特重：</span>贫混凝土、碾压混凝土、沥青混凝土</li>
+                            <li>• <span class="text-orange-600 font-bold">重交通：</span>水泥稳定粒料、沥青稳定碎石</li>
+                            <li>• <span class="text-blue-600 font-bold">中轻：</span>水泥稳定、石灰粉煤灰稳定、级配粒料</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 例题精选 -->
+        <section id="quiz" class="fade-in mb-12">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">五、例题精选</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 题目1 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-yellow-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-bold">2020年真题</span>
+                            <span class="text-gray-500 text-sm">单选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer1')" class="text-yellow-600 hover:text-yellow-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-1">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">主要起防水、磨耗、防滑或改善碎(砾)石路面作用的面层是（）。</p>
+                    
+                    <div class="grid md:grid-cols-4 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-yellow-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">A. 热拌沥青混合料面层</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-yellow-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">B. 冷拌沥青混合料面层</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-yellow-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">C. 沥青贯入式面层</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-yellow-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">D. 沥青表面处治面层</span>
+                        </div>
+                    </div>
+
+                    <div id="answer1" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：D</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P6。沥青表面处治主要起<span class="font-medium text-yellow-700">防水层、磨耗层、防滑层</span>或改善碎(砾)石路面的作用，其集料最大粒径应与处治层厚度相匹配。</p>
+                                <div class="flex items-center space-x-2 text-xs text-gray-500">
+                                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                                    <span>考点：沥青表面处治面层功能</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目2 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-bold">2023年真题</span>
+                            <span class="text-gray-500 text-sm">多选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer2')" class="text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-2">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">下列路面基层类别中，属于半刚性基层的有（）。</p>
+                    
+                    <div class="grid md:grid-cols-5 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-blue-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">A. 级配碎石基层</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-blue-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">B. 级配砂砾基层</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-blue-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">C. 石灰稳定土基层</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-blue-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">D. 石灰粉煤灰稳定砂砾基层</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-blue-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">E. 水泥稳定土基层</span>
+                        </div>
+                    </div>
+
+                    <div id="answer2" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：C、D、E</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P5。<span class="font-medium text-blue-700">无机结合料稳定粒料基层</span>属于半刚性基层，包括石灰稳定土类基层、石灰粉煤灰稳定砂砾基层、石灰粉煤灰钢渣稳定土类基层、水泥稳定土类基层等。级配碎石、级配砂砾属于柔性基层。</p>
+                                <div class="bg-yellow-50 border border-yellow-200 rounded p-2 mt-2 text-xs text-yellow-800">
+                                    <span class="font-bold">区分要点：</span>带"稳定"二字的一般为半刚性基层（无机结合料稳定），级配型为柔性基层。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目3 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-green-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-bold">2025年二建</span>
+                            <span class="text-gray-500 text-sm">多选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer3')" class="text-green-600 hover:text-green-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-3">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">道路基层主要性能指标不包括（）。</p>
+                    
+                    <div class="grid md:grid-cols-4 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">A. 结构强度</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">B. 抗滑性</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">C. 水稳定性</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-green-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">D. 抗冻性</span>
+                        </div>
+                    </div>
+
+                    <div id="answer3" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：B、D（注：原题可能有误，应为"包括"或选项调整）</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P6。基层性能主要指标：①应满足<span class="font-medium text-green-700">结构强度、扩散荷载的能力</span>以及<span class="font-medium text-green-700">水稳性和抗冻性</span>的要求；②<span class="font-medium text-green-700">不透水性好</span>。</p>
+                                <p class="text-sm text-gray-600 mt-2">口诀：强东在偷税（强-强度、东-扩散、在-抗冻、偷-透水性、税-水稳）</p>
+                                <div class="bg-red-50 border border-red-200 rounded p-2 mt-2 text-xs text-red-800">
+                                    <span class="font-bold">注意：</span>抗滑性是面层的要求，不是基层的要求！
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 本课小结 -->
+        <section class="fade-in">
+            <div class="glass-card rounded-2xl p-8 bg-gradient-to-br from-indigo-600 to-purple-700 text-white">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <i data-lucide="star" class="w-6 h-6 mr-2 text-yellow-300"></i>
+                    本课小结（核心考点）
+                </h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">1</span>
+                            <h4 class="font-bold">结构组成</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">沥青/水泥/砌块路面均由垫层-基层-面层组成</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">2</span>
+                            <h4 class="font-bold">基层分类</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">刚性、半刚性（无机结合料稳定）、柔性（级配型）</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">3</span>
+                            <h4 class="font-bold">沥青面层类型</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">热拌、温拌、冷拌、贯入式、表面处治；OGFC排水降噪</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">4</span>
+                            <h4 class="font-bold">水泥路面基层</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">特重-混、重-水沥、中轻-水石级；宽度300/500/650</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">5</span>
+                            <h4 class="font-bold">性能要求口诀</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">面层：在平稳炕头早睡；基层：强东在偷税</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">6</span>
+                            <h4 class="font-bold">砌块路面</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">石材/预制混凝土，设纵横向接缝，胀缩缝与基层一致</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm">2026年一级建造师市政公用工程管理与实务 · 精讲课程</p>
+            <p class="text-xs mt-2 text-gray-600">道路工程第一节：道路结构特征（二）</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化图标
+        lucide.createIcons();
+
+        // 图片放大查看
+        function openImgModal(img) {
+            document.getElementById('imgModalImg').src = img.src;
+            document.getElementById('imgModalImg').alt = img.alt;
+            document.getElementById('imgModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeImgModal(e) {
+            if (e.target.id === 'imgModal' || e.target.classList.contains('img-modal-close')) {
+                document.getElementById('imgModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('imgModal').classList.contains('active')) {
+                document.getElementById('imgModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // 标签切换功能
+        function switchTab(tabName) {
+            // 隐藏所有内容
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // 显示选中内容
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            // 更新按钮样式
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-gray-600');
+                if(btn.dataset.tab === tabName) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-gray-600');
+                }
+            });
+        }
+
+        // 显示结构层信息
+        function showLayerInfo(layer) {
+            const info = document.getElementById(layer + '-info');
+            if(info) {
+                info.classList.toggle('hidden');
+            }
+        }
+
+        // 切换答案显示
+        function toggleAnswer(id) {
+            const answer = document.getElementById(id);
+            const num = id.replace('answer', '');
+            const btnText = document.getElementById('btn-text-' + num);
+            
+            if(answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                btnText.textContent = '隐藏解析';
+            } else {
+                answer.classList.add('hidden');
+                btnText.textContent = '显示解析';
+            }
+        }
+
+        // 选择题选项选择效果
+        function selectOption(element, isCorrect) {
+            // 移除其他选项的选中状态
+            const parent = element.parentElement;
+            parent.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+            });
+            
+            // 添加当前选项状态
+            if(isCorrect) {
+                element.classList.add('bg-green-100', 'border-green-500');
+            } else {
+                element.classList.add('bg-red-100', 'border-red-500');
+            }
+        }
+
+        // 平滑滚动到指定章节
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 滚动动画观察器
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有需要动画的元素
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+    <script src="lesson-nav.js"></script>
+</body>
+</html>

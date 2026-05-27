@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年一建市政精讲 - 基层施工技术</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .layer-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .structure-layer {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .structure-layer:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+        
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(10px);
+            background-color: rgba(102, 126, 234, 0.1);
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: rgba(102, 126, 234, 0.05);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left: 4px solid #667eea;
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .img-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .img-modal.active { display: flex; }
+        .img-modal img {
+            max-width: 95vw;
+            max-height: 95vh;
+            object-fit: contain;
+            cursor: default;
+        }
+        .img-modal-close {
+            position: absolute;
+            top: 16px; right: 24px;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        .process-step {
+            position: relative;
+        }
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .material-card {
+            transition: all 0.3s ease;
+        }
+        .material-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 24px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% - 12px);
+            background: linear-gradient(180deg, #667eea, transparent);
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 图片放大查看模态框 -->
+    <div id="imgModal" class="img-modal" onclick="closeImgModal(event)">
+        <span class="img-modal-close">&times;</span>
+        <img id="imgModalImg" src="" alt="" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- 顶部导航 -->
+    <nav class="sticky-nav border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="hammer" class="w-8 h-8 text-indigo-600"></i>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">2026一建市政精讲</h1>
+                        <p class="text-xs text-gray-500">道路工程 · 第三节 基层施工（一）</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                    <a href="#overview" class="hover:text-indigo-600 transition">课程概览</a>
+                    <a href="#materials" class="hover:text-indigo-600 transition">材料特性</a>
+                    <a href="#construction" class="hover:text-indigo-600 transition">施工技术</a>
+                    <a href="#graded" class="hover:text-indigo-600 transition">级配碎石</a>
+                    <a href="#quiz" class="hover:text-indigo-600 transition">例题精选</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">第5课</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- 课程概览卡片 -->
+        <section id="overview" class="fade-in">
+            <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900">本节内容提示</h2>
+                        <div class="flex space-x-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">4个核心考点</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">3道精选例题</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('materials')">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="flask-conical" class="w-5 h-5 text-indigo-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">无机结合料特性</h3>
+                            <p class="text-sm text-gray-600">石灰/水泥/二灰类材料性能对比</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('construction')">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="settings" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">施工技术要点</h3>
+                            <p class="text-sm text-gray-600">拌合·运输·摊铺·压实·养护全流程</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('graded')">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">级配碎石施工</h3>
+                            <p class="text-sm text-gray-600">柔性基层施工特殊要求</p>
+                        </div>
+                        
+                        <div class="bg-white/60 rounded-xl p-4 border border-white/50 layer-hover cursor-pointer" onclick="scrollToSection('quiz')">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-1">考点测试</h3>
+                            <p class="text-sm text-gray-600">真题演练与质量控制指标</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 基层分类体系 -->
+        <section id="materials" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">一、常用无机结合料稳定基层特性</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg mb-6">
+                    <p class="text-sm text-gray-700">
+                        <span class="font-bold text-yellow-800">关键认知：</span>
+                        基层的材料与施工质量是影响路面使用性能和使用寿命的<span class="font-bold text-red-600">最关键因素</span>。
+                    </p>
+                </div>
+
+                <!-- 基层分类思维导图 -->
+                <div class="bg-white rounded-xl p-6 border border-gray-200 mb-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <i data-lucide="git-branch" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                        基层分类体系（按材料刚度）
+                    </h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-gray-50 rounded-lg p-4 border-2 border-gray-300">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-gray-900">柔性基层</h4>
+                                <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">无结合料</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white rounded p-2 text-sm text-gray-700 border border-gray-200">级配碎石、砾石</div>
+                                <div class="bg-white rounded p-2 text-sm text-gray-700 border border-gray-200">沥青碎石</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-indigo-50 rounded-lg p-4 border-2 border-indigo-300 relative">
+                            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white text-xs px-3 py-1 rounded-full">重点</div>
+                            <div class="flex items-center justify-between mb-3 mt-2">
+                                <h4 class="font-bold text-indigo-900">半刚性基层</h4>
+                                <span class="text-xs bg-indigo-200 text-indigo-700 px-2 py-1 rounded">无机结合料</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white rounded p-2 text-sm text-gray-700 border border-indigo-200 flex justify-between">
+                                    <span>石灰稳定类</span>
+                                    <span class="text-xs text-gray-500">土/粒料</span>
+                                </div>
+                                <div class="bg-white rounded p-2 text-sm text-gray-700 border border-indigo-200 flex justify-between">
+                                    <span>水泥稳定类</span>
+                                    <span class="text-xs text-gray-500">土/粒料</span>
+                                </div>
+                                <div class="bg-white rounded p-2 text-sm text-gray-700 border border-indigo-200 flex justify-between">
+                                    <span>二灰稳定类</span>
+                                    <span class="text-xs text-gray-500">土/粒料</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-100 rounded-lg p-4 border-2 border-gray-400">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-gray-900">刚性基层</h4>
+                                <span class="text-xs bg-gray-300 text-gray-700 px-2 py-1 rounded">混凝土类</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-white rounded p-2 text-sm text-gray-700 border border-gray-300">碾压混凝土</div>
+                                <div class="bg-white rounded p-2 text-sm text-gray-700 border border-gray-300">贫混凝土</div>
+                                <div class="bg-white rounded p-2 text-sm text-gray-700 border border-gray-300">水泥混凝土</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 定义与口诀 -->
+                <div class="highlight-box rounded-lg p-4 mb-6">
+                    <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2 text-indigo-600"></i>
+                        无机结合料稳定基层定义
+                    </h4>
+                    <p class="text-sm text-gray-700 mb-2">
+                        目前大量采用的结构较密实、孔隙率较小、透水性较小、水稳性较好、适宜于机械化施工、技术经济较合理的水泥、石灰及工业废渣稳定材料施工基层。
+                    </p>
+                    <div class="bg-white/70 rounded p-3 border border-indigo-200">
+                        <p class="text-sm font-medium text-indigo-900">
+                            <i data-lucide="lightbulb" class="w-4 h-4 inline mr-1"></i>
+                            记忆口诀：<span class="font-bold">【马进口诀：JJ偷吻蜜孔】</span>
+                        </p>
+                        <p class="text-xs text-gray-600 mt-1 ml-5">
+                            技术经济(JJ)、偷(透)水、吻(稳)定、密(密)实、孔(孔)隙
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 性能对比表 -->
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="scale" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                    常用基层材料性能对比
+                </h3>
+                
+                <div class="overflow-hidden rounded-xl border border-gray-200 mb-6">
+                    <table class="w-full comparison-table text-sm">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-3 text-left">性能指标</th>
+                                <th class="px-4 py-3 text-center">石灰类</th>
+                                <th class="px-4 py-3 text-center">水泥类</th>
+                                <th class="px-4 py-3 text-center">二灰类</th>
+                                <th class="px-4 py-3 text-left">排序规律</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900">收缩大小 <span class="text-red-500 text-xs">(越大越差)</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-red-100 text-red-700 px-2 py-1 rounded font-bold">最大</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded">居中</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-green-100 text-green-700 px-2 py-1 rounded font-bold">最小</span></td>
+                                <td class="px-4 py-3 text-gray-700 text-xs">石灰 > 水泥 > 二灰</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900">抗冻性</td>
+                                <td class="px-4 py-3 text-center"><span class="bg-red-100 text-red-700 px-2 py-1 rounded">较差</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-green-100 text-green-700 px-2 py-1 rounded">好</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-green-100 text-green-700 px-2 py-1 rounded">好</span></td>
+                                <td class="px-4 py-3 text-gray-700 text-xs">水泥、二灰 > 石灰</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900">水稳性</td>
+                                <td class="px-4 py-3 text-center"><span class="bg-red-100 text-red-700 px-2 py-1 rounded">较差</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-green-100 text-green-700 px-2 py-1 rounded font-bold">最好</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded">居中</span></td>
+                                <td class="px-4 py-3 text-gray-700 text-xs">水泥 > 二灰 > 石灰</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-medium text-gray-900">早期强度</td>
+                                <td class="px-4 py-3 text-center"><span class="bg-red-100 text-red-700 px-2 py-1 rounded">低</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-green-100 text-green-700 px-2 py-1 rounded font-bold">高</span></td>
+                                <td class="px-4 py-3 text-center"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded">居中</span></td>
+                                <td class="px-4 py-3 text-gray-700 text-xs">水泥 > 二灰 > 石灰</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <h4 class="font-bold text-red-900 mb-2 flex items-center">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 mr-2"></i>
+                        核心规律总结
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li class="flex items-start">
+                            <span class="w-6 h-6 bg-red-100 text-red-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 flex-shrink-0">1</span>
+                            <span><span class="font-bold">粒料类 vs 细粒土类：</span>各类性能指标（除收缩大小外）：<span class="font-bold text-red-600">粒料类 >>>> (细粒)土类</span></span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-6 h-6 bg-red-100 text-red-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 flex-shrink-0">2</span>
+                            <span><span class="font-bold">使用限制：</span>(细粒)土类<span class="text-red-600 font-bold">只能用于高级路面的底基层</span>，粒料类可用于高等级路面基层与底基层</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-6 h-6 bg-red-100 text-red-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 flex-shrink-0">3</span>
+                            <span><span class="font-bold">强度发展：</span>强度随龄期增长而不断增长，逐渐具有一定刚性性质</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-6 h-6 bg-red-100 text-red-700 rounded-full flex items-center justify-center text-xs font-bold mr-2 flex-shrink-0">4</span>
+                            <span><span class="font-bold">温度敏感性：</span><span class="text-red-600 font-bold">喜高温，低温下几乎不增长</span>（石灰、水泥5℃，二灰4℃）</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 施工技术 -->
+        <section id="construction" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">二、无机结合料稳定基层施工技术</h2>
+            </div>
+
+            <!-- 施工流程图 -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="workflow" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                    施工流程总览
+                </h3>
+                <div class="bg-white rounded-xl p-6 border border-gray-200 overflow-x-auto">
+                    <div class="flex items-center justify-between min-w-max space-x-4">
+                        <div class="process-step flex flex-col items-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-2">
+                                <i data-lucide="clipboard-list" class="w-8 h-8 text-blue-600"></i>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">施工准备</span>
+                            <span class="text-xs text-gray-500">组织/技术/物质</span>
+                        </div>
+                        <div class="process-step flex flex-col items-center">
+                            <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-2">
+                                <i data-lucide="blend" class="w-8 h-8 text-indigo-600"></i>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">拌合</span>
+                            <span class="text-xs text-gray-500">厂拌/强制式</span>
+                        </div>
+                        <div class="process-step flex flex-col items-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-2">
+                                <i data-lucide="truck" class="w-8 h-8 text-purple-600"></i>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">运输</span>
+                            <span class="text-xs text-gray-500">覆盖/防遗撒</span>
+                        </div>
+                        <div class="process-step flex flex-col items-center">
+                            <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mb-2">
+                                <i data-lucide="move-horizontal" class="w-8 h-8 text-pink-600"></i>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">摊铺</span>
+                            <span class="text-xs text-gray-500">控制虚铺厚度</span>
+                        </div>
+                        <div class="process-step flex flex-col items-center">
+                            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-2">
+                                <i data-lucide="circle-dot" class="w-8 h-8 text-orange-600"></i>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">压实</span>
+                            <span class="text-xs text-gray-500">先轻后重</span>
+                        </div>
+                        <div class="process-step flex flex-col items-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-2">
+                                <i data-lucide="droplets" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">养护</span>
+                            <span class="text-xs text-gray-500">湿养/封闭交通</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-2">
+                                <i data-lucide="check-square" class="w-8 h-8 text-gray-600"></i>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">验收</span>
+                            <span class="text-xs text-gray-500">主控/一般项目</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 施工要点对比 -->
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- 石灰与水泥类 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                            <i data-lucide="flask-conical" class="w-5 h-5 mr-2 text-amber-600"></i>
+                            石灰类 & 水泥类
+                        </h3>
+                        <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded">半刚性基层</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center text-sm">
+                                <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs mr-2">1</span>
+                                拌合与运输
+                            </h4>
+                            <ul class="space-y-1 text-xs text-gray-700 ml-8">
+                                <li>• 宜采用<span class="font-bold text-blue-700">厂拌或集中拌制</span>，强制式搅拌机</li>
+                                <li>• 计量准确、拌合均匀，根据含水率变化及时调整用水量</li>
+                                <li>• 运输时采取<span class="font-bold text-blue-700">遮盖、封闭措施</span>防水分损失和遗撒</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center text-sm">
+                                <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs mr-2">2</span>
+                                运输与摊铺
+                            </h4>
+                            <ul class="space-y-1 text-xs text-gray-700 ml-8">
+                                <li>• 拌成的混合料应及时运送到铺筑现场</li>
+                                <li>• 宜在<span class="font-bold text-blue-700">春末和气温较高季节</span>施工，气温应<span class="font-bold text-red-600">不低于5℃</span></li>
+                                <li>• <span class="font-bold text-red-600">水泥稳定材料：</span>自搅拌至摊铺碾压成型，不应超过<span class="font-bold text-red-600">3h</span></li>
+                                <li>• 宜在水泥<span class="font-bold text-blue-700">初凝时间到达前</span>碾压成型</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center text-sm">
+                                <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs mr-2">3</span>
+                                压实与养护
+                            </h4>
+                            <ul class="space-y-1 text-xs text-gray-700 ml-8">
+                                <li>• 压实系数应经试验确定（石灰土1.65-1.70、水泥土1.53-1.58、水泥稳定砂砾1.3-1.35）</li>
+                                <li>• 碾压时含水率宜在最佳含水率的<span class="font-bold text-blue-700">±2%</span>范围内</li>
+                                <li>• 直线和不设超高的平曲线段，应由<span class="font-bold text-blue-700">两侧向中心</span>碾压</li>
+                                <li>• 设超高的平曲线段，应由<span class="font-bold text-blue-700">内向外</span>碾压</li>
+                                <li>• 纵、横接缝均应设<span class="font-bold text-blue-700">直槎</span></li>
+                                <li>• 水泥稳定土类：12~18t压路机初步稳定，大于18t压路机碾压至表面平整、无明显轮迹</li>
+                                <li>• <span class="font-bold text-red-600">石灰稳定土：</span>压实成型后应立即洒水(或覆盖)养护，保持湿润</li>
+                                <li>• <span class="font-bold text-red-600">水泥土：</span>分层摊铺时，应在下层养护<span class="font-bold text-red-600">7d</span>后方可摊铺上层</li>
+                                <li>• 养护期应<span class="font-bold text-red-600">封闭交通</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 二灰类 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                            <i data-lucide="flask-conical" class="w-5 h-5 mr-2 text-purple-600"></i>
+                            二灰类（石灰粉煤灰）
+                        </h3>
+                        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">半刚性基层</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center text-sm">
+                                <span class="w-6 h-6 bg-purple-600 text-white rounded-full flex items-center justify-center text-xs mr-2">1</span>
+                                拌合与运输
+                            </h4>
+                            <ul class="space-y-1 text-xs text-gray-700 ml-8">
+                                <li>• 同石灰/水泥类：厂拌、强制式搅拌机、计量准确</li>
+                                <li>• 运输时采取<span class="font-bold text-purple-700">遮盖封闭措施</span>防止水分蒸发和遗撒、扬尘</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center text-sm">
+                                <span class="w-6 h-6 bg-purple-600 text-white rounded-full flex items-center justify-center text-xs mr-2">2</span>
+                                运输与摊铺
+                            </h4>
+                            <ul class="space-y-1 text-xs text-gray-700 ml-8">
+                                <li>• 应在<span class="font-bold text-purple-700">春末和夏季</span>组织施工，日最低气温应在<span class="font-bold text-red-600">5℃以上</span></li>
+                                <li>• 根据试验确定的<span class="font-bold text-purple-700">松铺系数</span>控制虚铺厚度</li>
+                                <li>• 混合料在摊铺前其含水率宜在<span class="font-bold text-purple-700">最佳含水率的允许偏差范围内</span></li>
+                                <li>• 摊铺中发生粗、细集料离析时，应<span class="font-bold text-red-600">及时翻拌</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-900 mb-2 flex items-center text-sm">
+                                <span class="w-6 h-6 bg-purple-600 text-white rounded-full flex items-center justify-center text-xs mr-2">3</span>
+                                压实与养护（特殊要求）
+                            </h4>
+                            <ul class="space-y-1 text-xs text-gray-700 ml-8">
+                                <li>• 每层最大压实厚度为<span class="font-bold text-purple-700">200mm</span>，且不宜小于<span class="font-bold text-purple-700">100mm</span></li>
+                                <li>• 碾压时采用<span class="font-bold text-purple-700">先轻型、后重型</span>压路机碾压</li>
+                                <li>• 宜在<span class="font-bold text-purple-700">当天碾压成型</span></li>
+                                <li>• <span class="font-bold text-red-600">禁止用薄层贴补的方法进行找平</span></li>
+                                <li>• 养护采用<span class="font-bold text-purple-700">湿养</span>，始终保持表面潮湿</li>
+                                <li>• 也可采用<span class="font-bold text-purple-700">沥青乳液和沥青下封层</span>进行养护</li>
+                                <li>• 养护期视季节而定，常温下不宜小于<span class="font-bold text-purple-700">7d</span></li>
+                                <li>• 养护期间宜封闭交通，需通行机动车限速，严禁履带车通行</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 质量控制指标 -->
+            <div class="glass-card rounded-2xl p-6 mt-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <i data-lucide="target" class="w-5 h-5 mr-2 text-red-600"></i>
+                    质量控制指标（主控项目）
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-red-50 rounded-lg p-4 border border-red-200">
+                        <h4 class="font-bold text-red-900 mb-2">无机结合料稳定基层</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white text-red-700 rounded-full text-sm border border-red-200">原材料质量</span>
+                            <span class="px-3 py-1 bg-white text-red-700 rounded-full text-sm border border-red-200 font-bold">压实度</span>
+                            <span class="px-3 py-1 bg-white text-red-700 rounded-full text-sm border border-red-200 font-bold">7d无侧限抗压强度</span>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                        <h4 class="font-bold text-blue-900 mb-2">级配碎砾石基层</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white text-blue-700 rounded-full text-sm border border-blue-200">集料质量及级配</span>
+                            <span class="px-3 py-1 bg-white text-blue-700 rounded-full text-sm border border-blue-200 font-bold">压实度</span>
+                            <span class="px-3 py-1 bg-white text-blue-700 rounded-full text-sm border border-blue-200 font-bold">弯沉</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 级配碎石基层 -->
+        <section id="graded" class="fade-in">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">三、级配碎石(碎砾石)、级配砾石(砂砾)基层</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+                <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg mb-6">
+                    <p class="text-sm text-gray-700">
+                        <span class="font-bold text-green-800">材料特性：</span>
+                        级配碎石/砾石属于<span class="font-bold">柔性基层</span>，无无机结合料，依靠颗粒嵌挤和级配形成强度。
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                            <i data-lucide="truck" class="w-5 h-5 mr-2 text-green-600"></i>
+                            运输与摊铺
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">运输中应采取<span class="font-bold text-green-700">防止遗撒、防止水分蒸发和防扬尘措施</span></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">宜采用<span class="font-bold text-green-700">机械摊铺</span>，摊铺应均匀一致</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">发生粗、细集料离析（<span class="text-red-600">"梅花"、"砂窝"</span>）现象时，应<span class="font-bold text-green-700">及时翻拌均匀</span></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">压实系数均应通过<span class="font-bold text-green-700">试验段</span>确定</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">每层应按虚铺厚度<span class="font-bold text-red-600">一次铺齐</span>，颗粒分布应均匀，厚度一致，<span class="font-bold text-red-600">不得多次找补</span></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">每层摊铺虚厚不宜超过<span class="font-bold text-green-700">30cm</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                            <i data-lucide="circle-dot" class="w-5 h-5 mr-2 text-orange-600"></i>
+                            压实与养护
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">碾压前和碾压中应<span class="font-bold text-orange-700">适量洒水</span>，保持砂砾湿润，但<span class="text-red-600">不应导致层下翻浆</span></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">碾压中对存在<span class="text-red-600">过碾压</span>现象的部位，应进行<span class="font-bold text-orange-700">换填处理</span></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">视压实碎石的缝隙情况<span class="font-bold text-orange-700">撒布嵌缝料</span></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">控制碾压速度，碾压至轮迹<span class="font-bold text-orange-700">不大于5mm</span>，表面平整、坚实</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
+                                    <p class="text-sm text-gray-700">基层压实后至面层施工前<span class="font-bold text-orange-700">适量洒水</span></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="bg-red-50 rounded-lg p-3 border border-red-200 shadow-sm">
+                                    <p class="text-sm text-red-700 font-bold">未铺装上层前不得开放交通</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 例题精选 -->
+        <section id="quiz" class="fade-in mb-12">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-900">四、例题精选</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 题目1 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-indigo-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold">2020年二建</span>
+                            <span class="text-gray-500 text-sm">单选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer1')" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-1">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">下列基层材料中，可作为高等级路面基层的是( )。</p>
+                    
+                    <div class="grid md:grid-cols-4 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">A. 二灰稳定粒料</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">B. 石灰稳定土</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">C. 石灰粉煤灰稳定土</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-indigo-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">D. 水泥稳定土</span>
+                        </div>
+                    </div>
+
+                    <div id="answer1" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：A</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P16-17。二灰稳定土也具有明显的收缩特性，但小于水泥土和石灰土，也被禁止用于高级路面的基层，而只能做底基层。<span class="font-bold text-indigo-700">二灰稳定粒料可用于高级路面的基层与底基层</span>。</p>
+                                <div class="bg-yellow-50 border border-yellow-200 rounded p-2 mt-2 text-xs text-yellow-800">
+                                    <span class="font-bold">规律总结：</span>(细粒)土类只能用于底基层，粒料类可用于基层和底基层。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目2 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-purple-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-bold">2024年二建</span>
+                            <span class="text-gray-500 text-sm">多选题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer2')" class="text-purple-600 hover:text-purple-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-2">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">关于水泥稳定碎石基层，正确的有( )。</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-3 mb-4">
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">A. 混合料应在3h内运送到铺筑现场</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">B. 混合料运输中应采取覆盖措施</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, false)">
+                            <span class="font-medium text-gray-700">C. 混合料宜在水泥终凝前碾压成型</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">D. 分层摊铺时，应在下层养护7d后方可摊铺上层混合料</span>
+                        </div>
+                        <div class="quiz-option p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-purple-300" onclick="selectOption(this, true)">
+                            <span class="font-medium text-gray-700">E. 属于半刚性基层</span>
+                        </div>
+                    </div>
+
+                    <div id="answer2" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 mb-1">正确答案：B、D、E</p>
+                                <p class="text-sm text-gray-700 mb-2">解析：26版教材P17。</p>
+                                <ul class="text-sm text-gray-700 space-y-1 ml-4 list-disc">
+                                    <li>选项A：水泥稳定土类材料<span class="font-bold text-purple-700">自搅拌至摊铺碾压成型</span>，不应超过3h（不是运输时间）。</li>
+                                    <li>选项C：水泥稳定土宜在水泥<span class="font-bold text-red-600">初凝前</span>碾压成型（不是终凝前）。</li>
+                                    <li>选项E：水泥稳定碎石属于无机结合料稳定基层，即<span class="font-bold text-purple-700">半刚性基层</span>。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 题目3 -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-amber-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-bold">2022年补考</span>
+                            <span class="text-gray-500 text-sm">案例分析题</span>
+                        </div>
+                        <button onclick="toggleAnswer('answer3')" class="text-amber-600 hover:text-amber-800 text-sm font-medium flex items-center">
+                            <span id="btn-text-3">显示解析</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-900 font-medium mb-4 text-lg">项目部安排中段石灰土底基层的摊铺工作在11月2日开始，当天气象预报最高温度为5℃。项目部对施工班组提出了保工期要求，在剩余时间内要求做到完成进度计划，采取保证石灰土底基层质量控制的措施有：提高掺灰量，控制好虚铺厚度，石灰土应当天碾压成活，横向接缝应尽量减少，碾压时采用先轻型，后重型压路机碾压。</p>
+                    
+                    <p class="text-gray-900 font-medium mb-4">问题：补充项目部关于石灰土底基层施工质量控制措施。</p>
+
+                    <div id="answer3" class="hidden bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-bold text-gray-900 mb-2">参考答案：</p>
+                                <div class="grid md:grid-cols-2 gap-2 text-sm text-gray-700">
+                                    <div class="bg-white rounded p-2 border border-gray-200">
+                                        <span class="font-bold text-amber-700">①</span> 运输时采取遮盖封闭措施防止水分损失
+                                    </div>
+                                    <div class="bg-white rounded p-2 border border-gray-200">
+                                        <span class="font-bold text-amber-700">②</span> 应湿养，直至上部结构施工为止
+                                    </div>
+                                    <div class="bg-white rounded p-2 border border-gray-200">
+                                        <span class="font-bold text-amber-700">③</span> 养护期间应封闭交通
+                                    </div>
+                                    <div class="bg-white rounded p-2 border border-gray-200">
+                                        <span class="font-bold text-amber-700">④</span> 宜在进入冬期前30-45d停止施工，不应在冬期施工
+                                    </div>
+                                    <div class="bg-white rounded p-2 border border-gray-200">
+                                        <span class="font-bold text-amber-700">⑤</span> 采用强制式拌合机拌合
+                                    </div>
+                                    <div class="bg-white rounded p-2 border border-gray-200">
+                                        <span class="font-bold text-amber-700">⑥</span> 安排在最高气温时段施工(或施工气温不低于5℃)
+                                    </div>
+                                    <div class="bg-white rounded p-2 border border-gray-200">
+                                        <span class="font-bold text-amber-700">⑦</span> 碾压时含水量宜在最佳含水量的允许偏差范围内
+                                    </div>
+                                    <div class="bg-white rounded p-2 border border-gray-200">
+                                        <span class="font-bold text-amber-700">⑧</span> 严禁用薄层贴补的方法找平
+                                    </div>
+                                </div>
+                                <div class="bg-red-50 border border-red-200 rounded p-2 mt-3 text-xs text-red-800">
+                                    <span class="font-bold">关键背景：</span>11月气温5℃已接近低温施工界限，需特别注意温度控制措施。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 本课小结 -->
+        <section class="fade-in">
+            <div class="glass-card rounded-2xl p-8 bg-gradient-to-br from-indigo-600 to-purple-700 text-white">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <i data-lucide="star" class="w-6 h-6 mr-2 text-yellow-300"></i>
+                    本课小结（核心考点）
+                </h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">1</span>
+                            <h4 class="font-bold">无机结合料性能对比</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">收缩：石灰>水泥>二灰；水稳/早强：水泥>二灰>石灰；粒料类>>>土类</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">2</span>
+                            <h4 class="font-bold">施工流程要点</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">厂拌强制式→运输覆盖→春末夏季施工→初凝前碾压→7d养护→封闭交通</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">3</span>
+                            <h4 class="font-bold">二灰类特殊要求</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">厚度100-200mm、先轻后重、禁止薄层贴补、沥青乳液/下封层养护</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">4</span>
+                            <h4 class="font-bold">级配碎石施工</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">防离析(梅花/砂窝)、一次铺齐、洒水湿润、过碾压换填、未铺装上层前禁行</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">5</span>
+                            <h4 class="font-bold">质量控制指标</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">无机结合料：原材料+压实度+7d无侧限抗压强度；级配碎石：级配+压实度+弯沉</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20">
+                        <div class="flex items-center mb-2">
+                            <span class="w-6 h-6 bg-yellow-400 text-indigo-900 rounded-full flex items-center justify-center text-xs font-bold mr-2">6</span>
+                            <h4 class="font-bold">温度控制</h4>
+                        </div>
+                        <p class="text-sm text-indigo-100">石灰/水泥5℃、二灰4℃；喜高温、低温不增长；冬期前30-45d停止施工</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm">2026年一级建造师市政公用工程管理与实务 · 精讲课程</p>
+            <p class="text-xs mt-2 text-gray-600">道路工程第三节：基层施工（一）</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化图标
+        lucide.createIcons();
+
+        // 图片放大查看
+        function openImgModal(img) {
+            document.getElementById('imgModalImg').src = img.src;
+            document.getElementById('imgModalImg').alt = img.alt;
+            document.getElementById('imgModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeImgModal(e) {
+            if (e.target.id === 'imgModal' || e.target.classList.contains('img-modal-close')) {
+                document.getElementById('imgModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('imgModal').classList.contains('active')) {
+                document.getElementById('imgModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // 切换答案显示
+        function toggleAnswer(id) {
+            const answer = document.getElementById(id);
+            const btnText = document.getElementById('btn-text-' + id.slice(-1));
+            
+            if(answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                btnText.textContent = '隐藏解析';
+            } else {
+                answer.classList.add('hidden');
+                btnText.textContent = '显示解析';
+            }
+        }
+
+        // 选择题选项选择效果
+        function selectOption(element, isCorrect) {
+            const parent = element.parentElement;
+            parent.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+            });
+            
+            if(isCorrect) {
+                element.classList.add('bg-green-100', 'border-green-500');
+            } else {
+                element.classList.add('bg-red-100', 'border-red-500');
+            }
+        }
+
+        // 平滑滚动到指定章节
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 滚动动画观察器
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+    <script src="lesson-nav.js"></script>
+</body>
+</html>
